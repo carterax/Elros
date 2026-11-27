@@ -1,0 +1,53 @@
+// SessionStart: load the rules, ADHD mode and the status of open work. Never fails the session.
+import { execFile } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildStatus, listWorktrees, missingPlugins } from '../lib/status.mjs';
+import { readAllStages } from '../lib/stage.mjs';
+
+const root = fileURLToPath(new URL('..', import.meta.url)).replace(/\/$/, '');
+const PATH = `/opt/homebrew/bin:/usr/local/bin:${process.env.PATH ?? ''}`;
+const run = (cwd, cmd, args) =>
+  new Promise((ok, fail) => execFile(cmd, args, { cwd, timeout: 5000, encoding: 'utf8', env: { ...process.env, PATH } }, (e, out) => (e ? fail(e) : ok(out))));
+const quiet = (p, fallback) => p.catch(() => fallback);
+const readJson = (p) => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return null; } };
+
+let input = '';
+for await (const chunk of process.stdin) input += chunk;
+let cwd = process.cwd();
+try { cwd = JSON.parse(input).cwd || cwd; } catch {}
+
+const parts = [];
+try { parts.push(readFileSync(join(root, 'rules/session-rules.md'), 'utf8')); } catch {}
+
+const adhd = join(homedir(), '.claude/skills/i-have-adhd/SKILL.md');
+if (existsSync(adhd)) {
+  const body = readFileSync(adhd, 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '');
+  parts.push(`ADHD MODE ACTIVE (always-on). "stop adhd mode" turns it off for this session.\n\n${body.trim()}`);
+} else parts.push('ADHD mode not installed yet, run /by-the-book:setup');
+
+parts.push(`Plugin folder: ${root}`);
+
+const has = (cmd) => quiet(run(cwd, 'sh', ['-c', `command -v ${cmd}`]).then(() => true), false);
+const [git, node, gh, pw] = await Promise.all(['git', 'node', 'gh', 'playwright-cli'].map(has));
+const missing = [!git && 'git', !node && 'node', !gh && 'gh', !pw && 'playwright-cli'].filter(Boolean);
+if (gh && !(await quiet(run(cwd, 'gh', ['auth', 'status']).then(() => true), false))) missing.push('GitHub login');
+missing.push(...missingPlugins(readJson(join(homedir(), '.claude/plugins/installed_plugins.json'))));
+if (!existsSync(adhd)) missing.push('ADHD mode');
+
+const inRepo = git && (await quiet(run(cwd, 'git', ['rev-parse', '--git-common-dir']).then((s) => resolve(cwd, s.trim())), null));
+if (inRepo) {
+  const [prs, branch, dirty, worktrees] = await Promise.all([
+    gh ? quiet(run(cwd, 'gh', ['pr', 'list', '--author', '@me', '--state', 'open', '--json', 'number,title,headRefName,baseRefName']).then(JSON.parse), []) : [],
+    quiet(run(cwd, 'git', ['symbolic-ref', '--quiet', '--short', 'HEAD']).then((s) => s.trim()), null),
+    quiet(run(cwd, 'git', ['status', '--porcelain']).then((s) => s.split('\n').filter(Boolean)), []),
+    quiet(listWorktrees(cwd), []),
+  ]);
+  parts.push(buildStatus({ prs, stages: readAllStages(inRepo), dirty, branch, worktrees, missing }));
+} else {
+  parts.push(buildStatus({ prs: [], stages: {}, dirty: [], branch: null, worktrees: [], missing }));
+}
+
+process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: parts.join('\n\n---\n\n') } }) + '\n');
