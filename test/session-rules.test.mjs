@@ -1,0 +1,20 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const text = readFileSync(new URL('../rules/session-rules.md', import.meta.url), 'utf8');
+
+test('session rules carry every decided rule', () => {
+  for (const s of [
+    'i would never do such a thing',
+    'acs-agreed', 'preview-approved', 'tested', 'pr-open', 'review-done', 'review-skipped',
+    '--base main', '--body-file', 'drizzle-kit generate', 'drizzle-kit push',
+    'saves us a lot of back and forth', 'want a review loop?',
+    'Apify', 'Claude in Chrome', 'skills@1.9.1', 'pkill -f', 'Co-Authored-By',
+    'upload-screenshots.sh', 'stage.mjs', 'templates/pr-body.md', 'worktrees.mjs',
+    'No preview:', 'merging this puts it live',
+  ]) assert.ok(text.includes(s), s);
+});
+
+test('no em dashes', () => assert.ok(!text.includes('—')));
+test('stays short', () => assert.ok(text.split('\n').length < 400));
