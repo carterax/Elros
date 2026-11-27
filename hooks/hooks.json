@@ -6,7 +6,19 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/run.sh\" session-start",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/run.sh\" session-start core",
+            "timeout": 20,
+            "statusMessage": "Loading by-the-book"
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/run.sh\" session-start more",
+            "timeout": 20,
+            "statusMessage": "Loading by-the-book"
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/run.sh\" session-start adhd",
             "timeout": 20,
             "statusMessage": "Loading by-the-book"
           }

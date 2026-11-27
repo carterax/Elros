@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const hook = fileURLToPath(new URL('../hooks/session-start.mjs', import.meta.url));
 
-function run(withAdhd) {
+function run(withAdhd, part = 'core') {
   const home = mkdtempSync(join(tmpdir(), 'btb-home-'));
   if (withAdhd) {
     mkdirSync(join(home, '.claude/skills/i-have-adhd'), { recursive: true });
@@ -17,7 +17,7 @@ function run(withAdhd) {
   const repo = mkdtempSync(join(tmpdir(), 'btb-ss-'));
   execFileSync('git', ['init', '-q', '-b', 'main'], { cwd: repo });
   // node only on PATH, so gh and friends are missing
-  const r = spawnSync(process.execPath, [hook], {
+  const r = spawnSync(process.execPath, [hook, part], {
     input: JSON.stringify({ cwd: repo }),
     encoding: 'utf8',
     env: { HOME: home, PATH: `${dirname(process.execPath)}:/usr/bin:/bin` },
@@ -36,13 +36,13 @@ test('session start loads the rules and says setup is missing', () => {
 });
 
 test('ADHD mode is loaded from the installed skill, without frontmatter', () => {
-  const ctx = JSON.parse(run(true).stdout).hookSpecificOutput.additionalContext;
+  const ctx = JSON.parse(run(true, 'adhd').stdout).hookSpecificOutput.additionalContext;
   assert.match(ctx, /ADHD MODE ACTIVE/);
   assert.match(ctx, /Lead with the next action/);
   assert.ok(!ctx.includes('name: i-have-adhd'));
 });
 
 test('without the ADHD skill it says so', () => {
-  const ctx = JSON.parse(run(false).stdout).hookSpecificOutput.additionalContext;
+  const ctx = JSON.parse(run(false, 'adhd').stdout).hookSpecificOutput.additionalContext;
   assert.match(ctx, /ADHD mode not installed yet/);
 });

@@ -209,7 +209,7 @@ Superpowers runs inside the loop, never around it.
 
 ## Always-on modes (decided)
 
-- **ADHD mode (`i-have-adhd`).** Installed by setup from its source, `ayghri/i-have-adhd` on skills.sh (MIT, identical to the owner's copy). The plugin's SessionStart hook loads it every session, the way the owner's setup does. It shapes every reply: next action first, numbered steps, state restated each turn, concrete time estimates, wins made visible. He turns it off for a session with "stop adhd mode". It fits a first-time builder well, since every reply ends in one thing he can do.
+- **ADHD mode (`i-have-adhd`).** Installed by setup from its source, `ayghri/i-have-adhd` on skills.sh (MIT). A plugin SessionStart hook loads it every session. It shapes every reply: next action first, numbered steps, state restated each turn, concrete time estimates, wins made visible. He turns it off for a session with "stop adhd mode". It fits a first-time builder well, since every reply ends in one thing he can do.
 - **Ponytail.** On at level full. Claude takes the smallest change that works, reuses what the project already has, and adds no dependency it can avoid. Less code means fewer bugs he can't read. It never cuts testing, security, accessibility or anything he asked for, and it never overrides the step 5 gate.
 
 ## Design skills (decided)

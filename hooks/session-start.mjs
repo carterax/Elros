@@ -19,16 +19,22 @@ for await (const chunk of process.stdin) input += chunk;
 let cwd = process.cwd();
 try { cwd = JSON.parse(input).cwd || cwd; } catch {}
 
-const parts = [];
-try { parts.push(readFileSync(join(root, 'rules/session-rules.md'), 'utf8')); } catch {}
-
+// Claude Code keeps at most 10,000 characters of each hook's context, so the context comes in three parts,
+// one hook each: core (folder, status, the loop), more (the other rules), adhd (ADHD mode).
+const part = process.argv[2] ?? 'core';
+const say = (text) =>
+  process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: text } }) + '\n');
+const rules = (name) => { try { return readFileSync(join(root, `rules/${name}.md`), 'utf8'); } catch { return ''; } };
 const adhd = join(homedir(), '.claude/skills/i-have-adhd/SKILL.md');
-if (existsSync(adhd)) {
-  const body = readFileSync(adhd, 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '');
-  parts.push(`ADHD MODE ACTIVE (always-on). "stop adhd mode" turns it off for this session.\n\n${body.trim()}`);
-} else parts.push('ADHD mode not installed yet, run /by-the-book:setup');
 
-parts.push(`Plugin folder: ${root}`);
+if (part === 'more') { say(rules('more')); process.exit(0); }
+if (part === 'adhd') {
+  if (existsSync(adhd)) {
+    const body = readFileSync(adhd, 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '');
+    say(`ADHD MODE ACTIVE (always-on). "stop adhd mode" turns it off for this session.\n\n${body.trim()}`);
+  } else say('ADHD mode not installed yet, run /by-the-book:setup');
+  process.exit(0);
+}
 
 const has = (cmd) => quiet(run(cwd, 'sh', ['-c', `command -v ${cmd}`]).then(() => true), false);
 const [git, node, gh, pw] = await Promise.all(['git', 'node', 'gh', 'playwright-cli'].map(has));
@@ -38,6 +44,7 @@ missing.push(...missingPlugins(readJson(join(homedir(), '.claude/plugins/install
 if (!existsSync(adhd)) missing.push('ADHD mode');
 
 const inRepo = git && (await quiet(run(cwd, 'git', ['rev-parse', '--git-common-dir']).then((s) => resolve(cwd, s.trim())), null));
+let status;
 if (inRepo) {
   const [prs, branch, dirty, worktrees] = await Promise.all([
     gh ? quiet(run(cwd, 'gh', ['pr', 'list', '--author', '@me', '--state', 'open', '--json', 'number,title,headRefName,baseRefName']).then(JSON.parse), []) : [],
@@ -45,9 +52,9 @@ if (inRepo) {
     quiet(run(cwd, 'git', ['status', '--porcelain']).then((s) => s.split('\n').filter(Boolean)), []),
     quiet(listWorktrees(cwd), []),
   ]);
-  parts.push(buildStatus({ prs, stages: readAllStages(inRepo), dirty, branch, worktrees, missing }));
+  status = buildStatus({ prs, stages: readAllStages(inRepo), dirty, branch, worktrees, missing });
 } else {
-  parts.push(buildStatus({ prs: [], stages: {}, dirty: [], branch: null, worktrees: [], missing }));
+  status = buildStatus({ prs: [], stages: {}, dirty: [], branch: null, worktrees: [], missing });
 }
 
-process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: parts.join('\n\n---\n\n') } }) + '\n');
+say([`Plugin folder: ${root}`, status, rules('core')].join('\n\n---\n\n'));

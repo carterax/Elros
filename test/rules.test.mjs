@@ -1,41 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { decide, decideLine } from '../lib/rules.mjs';
+import { fakeProbe, GOOD_BODY } from './fake-probe.mjs';
 
-const GOOD_BODY = `## What changed
-x
-## Preview
-![p](https://github.com/me/app/blob/pr-screenshots/feat/x/p.png?raw=true)
-## Acceptance criteria
-- [x] works
-## How to check it
-1. open it
-## Screenshots
-No screens changed.
-`;
-
-function fakeProbe(over = {}, cwd = '.') {
-  const p = {
-    cwd,
-    branch: async () => ('branch' in over ? over.branch : 'feat/x'),
-    hasCommits: async () => over.hasCommits ?? true,
-    remoteHasMain: async () => over.remoteHasMain ?? true,
-    readFile: async (path) => {
-      if (over.readFile) return over.readFile(path, cwd);
-      return GOOD_BODY;
-    },
-    changedFiles: async () => over.changedFiles ?? [],
-    staged: async (all) => (over.staged ? over.staged(all) : []),
-    drizzle: async () => over.drizzle ?? null,
-    stage: async () => ('stage' in over ? over.stage : 'tested'),
-    pr: async (ref) => {
-      if (over.prThrows) throw new Error('gh: not logged in');
-      return { state: 'OPEN', baseRefName: 'main', body: GOOD_BODY, checks: 'pass', ...over.pr };
-    },
-    withCwd: (dir) => fakeProbe(over, dir),
-  };
-  return p;
-}
 
 const run = (line, over) => decideLine(line, fakeProbe(over));
 const DENY = /^i would never do such a thing\./;
@@ -56,16 +23,11 @@ test('commit-detached: no branch asks', () => expectDecision('git commit -m x', 
 test('no-verify: --no-verify is denied', () => expectDecision('git commit --no-verify -m x', {}, 'deny'));
 test('no-verify: -n on commit is denied', () => expectDecision('git commit -n -m x', {}, 'deny'));
 test('no-verify: on push too', () => expectDecision('git push --no-verify origin feat/x', {}, 'deny'));
-test('secrets: a staged .env is denied', () =>
-  expectDecision('git commit -m x', { staged: () => [{ path: '.env', added: 'A=1' }] }, 'deny', /\.env/));
-test('secrets: -a includes tracked changes', async () => {
-  let asked;
-  await run('git commit -am x', { staged: (all) => { asked = all; return []; } });
-  assert.equal(asked, true);
-});
+test('secrets: a pending .env is denied', () =>
+  expectDecision('git commit -m x', { pending: [{ path: '.env', added: 'A=1' }] }, 'deny', /\.env/));
 test('secrets: the reason never holds the key', async () => {
   const key = 'sk_live_' + 'z'.repeat(24);
-  const d = await run('git commit -m x', { staged: () => [{ path: 'a.ts', added: key }] });
+  const d = await run('git commit -m x', { pending: [{ path: 'a.ts', added: key }] });
   assert.equal(d.decision, 'deny');
   assert.ok(!d.reason.includes(key));
 });

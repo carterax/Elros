@@ -18,8 +18,8 @@ test('example env files are fine', () => {
 const samples = {
   'private key': '-----BEGIN RSA PRIVATE KEY-----',
   aws: 'AKIA' + 'ABCDEFGHIJKLMNOP',
-  openai: 'sk-' + 'a'.repeat(24),
-  anthropic: 'sk-ant-' + 'b'.repeat(30),
+  openai: 'sk-' + 'a1'.repeat(12),
+  anthropic: 'sk-ant-api03-' + 'b2'.repeat(15),
   github: 'ghp_' + 'c'.repeat(36),
   'github pat': 'github_pat_' + 'd'.repeat(30),
   slack: 'xoxb-' + '1234567890-abc',

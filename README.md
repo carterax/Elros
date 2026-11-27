@@ -21,7 +21,7 @@ You need VS Code with the Claude Code extension, and a paid Claude plan.
    If Claude says it doesn't know `/plugin`, open VS Code's terminal (menu **Terminal**, then **New Terminal**) and paste this instead:
 
    ```
-   curl -fsSL https://claude.ai/install.sh | bash && claude plugin marketplace add ~/Documents/by-the-book && claude plugin install by-the-book@by-the-book
+   curl -fsSL https://claude.ai/install.sh | bash && "$HOME/.local/bin/claude" plugin marketplace add ~/Documents/by-the-book && "$HOME/.local/bin/claude" plugin install by-the-book@by-the-book
    ```
 
 3. Close the Claude chat and open a new one.

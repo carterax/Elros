@@ -61,7 +61,7 @@ test('real probe: branch, first push and staged secrets', async () => {
   assert.equal(await p.remoteHasMain(), true);
   writeFileSync(join(work, '.env'), 'KEY=1');
   git(work, 'add', '-f', '.env');
-  const staged = await makeProbe(work).staged(false);
+  const staged = await makeProbe(work).pending();
   assert.ok(staged.some((f) => f.path === '.env'));
 });
 

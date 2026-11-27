@@ -44,6 +44,7 @@ Get his computer and project ready for the loop. He has never written code, so:
       - `git init -b main`
       - copy `<Plugin folder>/templates/gitignore` to `.gitignore`
       - for a website or a JavaScript phone app (Expo, React Native), copy `<Plugin folder>/templates/pr-checks.yml` to `.github/workflows/checks.yml`. For anything else, say plainly that GitHub won't run automatic checks yet.
+      - if there's a `package.json` whose test script is npm's placeholder ("no test specified"), remove that script, so GitHub's check doesn't fail on it
       - make the first commit on main (the one time that's allowed: the repo has no commits yet)
       - `gh repo create <name> --private --source . --push`
     - **Existing project.** Add the `.gitignore` lines and the workflow through the normal loop: a branch called `setup/by-the-book`, `stage.mjs acs-agreed`, then `stage.mjs tested --no-preview "setup files"`, then a PR to main.

@@ -2,7 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const text = readFileSync(new URL('../rules/session-rules.md', import.meta.url), 'utf8');
+const core = readFileSync(new URL('../rules/core.md', import.meta.url), 'utf8');
+const more = readFileSync(new URL('../rules/more.md', import.meta.url), 'utf8');
+const text = core + more;
 
 test('session rules carry every decided rule', () => {
   for (const s of [
@@ -17,7 +19,10 @@ test('session rules carry every decided rule', () => {
 });
 
 test('no em dashes', () => assert.ok(!text.includes('—')));
-test('stays short', () => assert.ok(text.split('\n').length < 400));
+test('each part fits its hook with room for the status', () => {
+  assert.ok(core.length < 8500, `core is ${core.length}`);
+  assert.ok(more.length < 9500, `more is ${more.length}`);
+});
 
 test('the preview is designed with all four design skills', () => {
   const preview = text.split('### 3. Preview')[1].split('### 4.')[0];
