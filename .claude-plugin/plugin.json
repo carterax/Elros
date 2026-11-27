@@ -1,0 +1,9 @@
+{
+  "name": "by-the-book",
+  "version": "0.1.0",
+  "description": "One way to ship: agree what done means, preview it, build, test, open a PR with proof, review, merge. Anything else gets called to order.",
+  "hooks": "./hooks/hooks.json",
+  "author": {
+    "name": "by-the-book"
+  }
+}

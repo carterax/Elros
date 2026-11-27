@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "by-the-book",
+  "description": "One plugin that runs a safe shipping loop for first-time builders.",
+  "owner": {
+    "name": "by-the-book"
+  },
+  "plugins": [
+    {
+      "name": "by-the-book",
+      "description": "One way to ship changes, with guardrails for first-time builders.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

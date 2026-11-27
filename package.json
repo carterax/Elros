@@ -1,0 +1,6 @@
+{
+  "name": "by-the-book",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}
