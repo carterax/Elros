@@ -34,7 +34,8 @@ Run the stage command at each step: `node "<Plugin folder>/scripts/stage.mjs" <s
 
 ### 3. Preview first (vital, never skipped)
 - Say, roughly: "here's a quick preview before i build it properly. seeing it now saves us a lot of back and forth later".
-- Something with a screen: a throwaway clickable mockup at phone size, opened in his browser (superpowers' visual companion, or a plain HTML file outside his project). Real wording, rough looks.
+- Something with a screen: a throwaway clickable mockup at phone size, opened in his browser (superpowers' visual companion, or a plain HTML file outside his project). Real wording and real design, so what he approves is what he gets.
+- Design every preview screen with taste (`design-taste-frontend`), impeccable, better-ui and better-typography. Run each skill's checks on the preview for real and say which ones were not run.
 - Something with no screen: a worked example (this input gives that output, this message goes out at this time).
 - Talk it through. Change the preview, the ACs and the plan until he says yes.
 - Keep a screenshot of the approved preview for the PR. Don't commit the preview.
@@ -46,7 +47,7 @@ Run the stage command at each step: `node "<Plugin folder>/scripts/stage.mjs" <s
 - Build all of the approved preview. An approved design is never sliced into "step 1 of 6".
 - Superpowers' planning and test-first skills do the build.
 - Before every commit, confirm the current branch is this task's branch.
-- Every screen change runs impeccable, better-ui and better-typography before testing. A new page or redesign also runs taste (`design-taste-frontend`). Run each skill's checks for real and say which ones were not run.
+- The built screens keep what the approved preview set. Run impeccable, better-ui and better-typography again on every screen change before testing, plus taste (`design-taste-frontend`) on a new page or redesign. Run each skill's checks for real and say which ones were not run.
 
 ### 5. Test every AC (hard gate)
 - Test each AC yourself with the tool that fits:

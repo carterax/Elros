@@ -91,7 +91,7 @@ A setup command the friend runs on day one (and Claude offers if anything is mis
 ### 3. Preview first (vital, cannot be skipped)
 Before any feature is built in full, he sees a preview of it.
 - Claude tells him why in plain words, roughly "here's a quick preview before i build it properly. seeing it now saves us a lot of back and forth later".
-- **Something with a screen.** A throwaway clickable mockup of the screens and the flow, at phone size, opened in his browser (superpowers' brainstorming visual companion, or a plain HTML file). Real wording, rough looks.
+- **Something with a screen.** A throwaway clickable mockup of the screens and the flow, at phone size, opened in his browser (superpowers' brainstorming visual companion, or a plain HTML file). Real wording and real design: every preview screen is made with taste, impeccable, better-ui and better-typography, so what he approves is what he gets.
 - **Something with no screen.** A worked example of what it will do (this input gives that output, this message gets sent at this time).
 - They talk it through. Claude changes the preview, the ACs and the plan as needed, and shows it again until he says yes.
 - Only his yes on the preview starts step 4. The approved preview is the spec, and step 4 builds all of it (house rule).
@@ -214,7 +214,8 @@ Superpowers runs inside the loop, never around it.
 
 ## Design skills (decided)
 
-- **Every change that touches a screen** runs impeccable, better-ui and better-typography before step 5's test. Each one's checks are run for real, and anything not checked is said plainly (house rule).
+- **Every preview** (step 3) is designed with taste, impeccable, better-ui and better-typography.
+- **Every change that touches a screen** runs impeccable, better-ui and better-typography again before step 5's test. Each one's checks are run for real, and anything not checked is said plainly (house rule).
 - **A new page or a redesign** also runs taste (`design-taste-frontend`).
 - **Before designing a new page or flow**, Claude offers Mobbin research (`mobbin-research`) on how top apps do it, if he has a Mobbin account. The skill asks its own questions first.
 

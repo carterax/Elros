@@ -18,3 +18,9 @@ test('session rules carry every decided rule', () => {
 
 test('no em dashes', () => assert.ok(!text.includes('—')));
 test('stays short', () => assert.ok(text.split('\n').length < 400));
+
+test('the preview is designed with all four design skills', () => {
+  const preview = text.split('### 3. Preview')[1].split('### 4.')[0];
+  for (const s of ['design-taste-frontend', 'impeccable', 'better-ui', 'better-typography']) assert.ok(preview.includes(s), s);
+  assert.ok(!preview.includes('rough looks'));
+});
