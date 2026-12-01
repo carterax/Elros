@@ -1,44 +1,147 @@
 # by-the-book
 
-This makes Claude Code build things for you the safe way, every time.
+A Claude Code plugin that makes Claude build things the safe way, every time. It is made for people who have never written code.
 
-You say what you want. Claude agrees with you what "done" looks like, shows you a quick preview, builds it, tests it, and puts it up for review on GitHub with screenshots. It only goes live in your project when you say yes.
+You say what you want in your own words. Claude agrees with you what "done" looks like, shows you a quick preview, builds it, tests it, and puts it up for review on GitHub with screenshots. Nothing goes into your project until you say yes.
 
-If you ask for a shortcut that could break things, Claude will say "i would never do such a thing" and show you the right way instead. That's on purpose.
+If you ask for a shortcut that could break things, Claude answers "i would never do such a thing" and shows you the right way instead. That's on purpose.
 
-## Install (once)
+## What you need
 
-You need VS Code with the Claude Code extension, and a paid Claude plan.
+- A Mac. The hooks and setup steps are written for macOS.
+- VS Code with the Claude Code extension.
+- A paid Claude plan.
+- A GitHub account. A free one works.
 
-1. Unzip the `by-the-book` folder you were sent into your **Documents** folder.
-2. In the Claude Code chat in VS Code, type these two lines, one at a time:
+## Install
+
+1. In the Claude Code chat in VS Code, type these two lines, one at a time.
 
    ```
-   /plugin marketplace add ~/Documents/by-the-book
+   /plugin marketplace add carterax/by-the-book
    /plugin install by-the-book@by-the-book
    ```
 
-   If Claude says it doesn't know `/plugin`, open VS Code's terminal (menu **Terminal**, then **New Terminal**) and paste this instead:
+   If Claude says it doesn't know `/plugin`, open VS Code's terminal (menu **Terminal**, then **New Terminal**) and paste this instead.
 
    ```
-   curl -fsSL https://claude.ai/install.sh | bash && "$HOME/.local/bin/claude" plugin marketplace add ~/Documents/by-the-book && "$HOME/.local/bin/claude" plugin install by-the-book@by-the-book
+   curl -fsSL https://claude.ai/install.sh | bash && "$HOME/.local/bin/claude" plugin marketplace add carterax/by-the-book && "$HOME/.local/bin/claude" plugin install by-the-book@by-the-book
    ```
 
-3. Close the Claude chat and open a new one.
-4. Type: **run setup**
+2. Close the Claude chat and open a new one.
+3. Type **run setup**.
 
-Setup installs everything else and walks you through the two or three things only you can do, like logging in to GitHub. It takes about 20 minutes.
+Setup installs everything else and walks you through the few things only you can do, like logging in to GitHub. It takes about 20 minutes. See [What setup installs](#what-setup-installs) for the full list.
 
 ## Using it
 
-- Just say what you want, in your own words: "add a contact page", "the sign-up button is broken".
-- Each time you open a new chat, Claude tells you where things stand and the one next step.
-- When Claude asks "want a review loop?", it's offering an extra check for bugs. It uses some of your Claude plan. Say yes for anything big.
+- Say what you want in plain words, like "add a contact page" or "the sign-up button is broken".
+- Each new chat opens with where things stand and the one next step.
+- When Claude asks "want a review loop?", it's offering an extra check for bugs. It uses some of your Claude plan, so say yes for anything big.
 - Nothing is merged into your project until you say yes.
 
-## Good to know
+### Good to know
 
-- **"i would never do such a thing"** means you asked for a shortcut. Claude will offer the right way. Say yes to that.
+- **"i would never do such a thing"** means you asked for a shortcut. Claude offers the right way next. Say yes to that.
 - **Approval prompts.** If Claude Code asks you to approve something that throws away work, only say yes if you asked for that.
 - **ADHD mode** is on in every chat, so replies lead with what to do next. Type "stop adhd mode" to turn it off for that chat.
 - **Passwords and card details** are never typed by Claude. You type those yourself.
+
+## How every change is made
+
+Every change goes through the same eight steps. Claude records which step each branch is on, and the plugin's hooks refuse to skip ahead.
+
+1. **Agree what done means.** Claude writes 2 to 5 plain checks with you, like "on the sign-up page, entering an email shows the welcome screen". Then it starts a fresh branch off `main`.
+2. **Suggest skills.** Claude may suggest up to two well-known skills from [skills.sh](https://skills.sh) for the task. It installs them only on your yes.
+3. **Preview.** You see a clickable mockup (or a worked example for something with no screen) and change it until you're happy. Only your yes starts the build.
+4. **Build.** Claude builds all of the approved preview.
+5. **Test.** Claude tests every check itself, in a real browser, the iOS Simulator or by running the code. It never says "done" or "works" until every check passes.
+6. **Open a pull request.** The change goes up on GitHub with what changed, the preview, each check ticked, steps to try it, and screenshots.
+7. **Review loop.** Claude offers extra bug-hunting passes and runs them only on your yes.
+8. **Merge.** Only on your yes, only when GitHub's checks are green, as a squash merge into `main`.
+
+If something breaks after a merge, Claude undoes that merge through the same loop, then starts the real fix as a new task.
+
+## What the guard blocks
+
+A hook checks every shell command Claude runs before it runs.
+
+**Refused outright**
+
+- committing on `main` or pushing to `main`
+- force pushing, and deleting branches on GitHub
+- skipping checks with `--no-verify`
+- committing or pushing anything that looks like a secret (`.env` files, key files, API keys and tokens)
+- a pull request that doesn't target `main`, or whose description is missing the preview, the ticked checks, the steps or the screenshots
+- a pull request opened before testing is done
+- a merge that isn't a squash, bypasses checks, has failing or pending checks, or comes before the review loop was offered
+- deleting the project on GitHub, removing the protection on `main`, or merging and moving branches through GitHub's API
+- a database schema change without its generated migration, `drizzle-kit push`, and hand-run SQL that changes a database
+
+**Asks you first**
+
+- anything that throws away unsaved work (`git reset --hard`, `git clean -f`, `git checkout -- .`, `git restore`, `git stash drop`)
+- deleting a branch on your computer
+
+If the guard can't check a command (it crashed, timed out, or setup isn't finished), it refuses or asks. It never lets the command through unchecked.
+
+## What setup installs
+
+**Once per computer**
+
+- Apple's command line tools, Homebrew, then `git`, `node` and `gh` through Homebrew
+- a GitHub login through `gh auth login`
+- [`@playwright/cli`](https://www.npmjs.com/package/@playwright/cli), so Claude can test websites like a person would
+- the plugins [superpowers](https://github.com/anthropics/claude-plugins-official), [ponytail](https://github.com/DietrichGebert/ponytail) and [impeccable](https://github.com/pbakaus/impeccable)
+- the skills design-taste-frontend ([Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)), better-ui and better-typography ([jakubkrehel/skills](https://github.com/jakubkrehel/skills)), and i-have-adhd ([ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd))
+- the Mobbin connector, only if you have a Mobbin account
+- an allowlist in `~/.claude/settings.json` so routine commands don't ask for approval each time (see below)
+
+**Once per project**
+
+- a `.gitignore` that keeps `.env` files and keys out of git
+- a GitHub Actions check that builds and tests every pull request (websites and JavaScript phone apps)
+- branch protection on `main`, so nothing reaches it without a pull request, not even from GitHub's website
+
+### About the allowlist
+
+Setup adds `Bash(git *)`, `Bash(gh *)`, `Bash(npm *)`, `Bash(npx *)`, `Bash(node *)`, `Bash(playwright-cli *)` and the plugin's own scripts to your Claude Code allowlist. That means Claude runs those commands without asking you. The guard above still checks every one of them. Your old settings are backed up once to `~/.claude/settings.json.bak-by-the-book`.
+
+## Limits
+
+- **It only sees Claude.** The hooks check commands Claude runs. Clicks on GitHub's website are stopped only by branch protection.
+- **Private repos on a free GitHub plan** can't turn on branch protection. Setup says so plainly, and then the hook is the only guard. A public repo or a paid plan fixes that.
+- **It isn't tamper-proof.** You can turn the plugin off at any time. It's there to keep the safe way the easy way, not to lock you in.
+- **macOS only** for now.
+
+## Uninstall
+
+In the Claude Code chat, type these, one at a time.
+
+```
+/plugin uninstall by-the-book@by-the-book
+/plugin marketplace remove by-the-book
+```
+
+To undo the allowlist, copy `~/.claude/settings.json.bak-by-the-book` back over `~/.claude/settings.json`.
+
+## For developers
+
+The plugin is plain Node (20 or newer) with no dependencies.
+
+```
+npm test
+```
+
+| Path | What it is |
+| --- | --- |
+| `.claude-plugin/` | plugin and marketplace manifests |
+| `hooks/` | the SessionStart hook (rules, ADHD mode, status of open work) and the PreToolUse guard on Bash |
+| `lib/` | the guard's rule table, shell parser, per-branch stages, secret, PR body and migration checks |
+| `rules/` | the session rules Claude follows, loaded at every session start |
+| `skills/` | `setup`, and `mobbin-research` for researching how top apps design a screen |
+| `scripts/` | the stage command, the screenshot uploader, worktree listing and the allowlist writer |
+| `templates/` | the `.gitignore`, the GitHub check and the pull request body setup and the loop use |
+| `test/` | one test file per piece, run with `node --test` |
+
+The design and the reasons behind each rule are in [docs/design.md](docs/design.md).
