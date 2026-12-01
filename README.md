@@ -1,10 +1,16 @@
 # elros
 
-elros is a Claude Code plugin that makes Claude build things the safe way, every time. It is made for people who have never written code.
+<img src=".claude-plugin/icon.png" alt="" width="96" height="96">
 
-You say what you want in your own words. Claude agrees with you what "done" looks like, shows you a quick preview, builds it, tests it, and puts it up for review on GitHub with screenshots. Nothing goes into your project until you say yes.
+**Ship like a senior engineering team, without ever having been on one.**
 
-If you ask for a shortcut that could break things, Claude answers "i would never do such a thing" and shows you the right way instead. That's on purpose.
+elros is a Claude Code plugin for founders building their own product. It gives Claude the process strong engineering teams ship with, and makes it the only way changes get made.
+
+Every change goes the same way. You and Claude agree what done means. You see a preview and approve it. Claude builds it, tests every case itself, and opens a pull request with screenshots as proof. It offers a review, and nothing is merged into your project until you say yes.
+
+Ask for a shortcut like "just push it" or "skip the tests", and Claude answers "i would never do such a thing" and shows you the right way instead. Hooks enforce that, so it isn't advice Claude can be talked out of.
+
+You don't need to know git, GitHub or the terminal. Setup installs everything and explains each step in plain words.
 
 ## What you need
 

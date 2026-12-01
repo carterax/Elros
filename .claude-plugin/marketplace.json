@@ -1,14 +1,14 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "elros",
-  "description": "One plugin that runs a safe shipping loop for first-time builders.",
+  "description": "Ship like a senior engineering team, without ever having been on one.",
   "owner": {
     "name": "carterax"
   },
   "plugins": [
     {
       "name": "elros",
-      "description": "One way to ship changes, with guardrails for first-time builders.",
+      "description": "The shipping process of a senior engineering team, for founders building their own product.",
       "source": "./",
       "category": "productivity"
     }
