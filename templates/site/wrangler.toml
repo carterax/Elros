@@ -1,0 +1,11 @@
+# Cloudflare Pages project for the landing page. Only public/ is served; functions/ holds the waitlist.
+name = "REPLACE_WITH_PROJECT"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "REPLACE_WITH_PROJECT-waitlist"
+database_id = "REPLACE_WITH_ID"
+# drizzle-kit generate writes here; the deploy workflow applies them before each deploy
+migrations_dir = "migrations"

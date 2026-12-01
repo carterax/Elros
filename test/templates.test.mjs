@@ -42,3 +42,37 @@ test('the variation app pins its packages exactly', () => {
   for (const [k, v] of Object.entries({ ...p.dependencies, ...p.devDependencies })) assert.match(v, /^\d+\.\d+\.\d+$/, k);
   assert.ok(p.devDependencies.vite);
 });
+
+test('the deploy workflow runs on main and migrates before it deploys', () => {
+  const y = read('templates/site-deploy.yml');
+  assert.match(y, /branches: \[main\]/);
+  const migrate = y.indexOf('wrangler d1 migrations apply DB --remote');
+  const deploy = y.indexOf('wrangler pages deploy');
+  assert.ok(migrate > 0 && deploy > migrate, 'migrate comes before deploy');
+  assert.match(y, /secrets\.CLOUDFLARE_API_TOKEN/);
+  assert.match(y, /secrets\.CLOUDFLARE_ACCOUNT_ID/);
+});
+
+test('the site template has no push script and pins its packages', () => {
+  const p = JSON.parse(read('templates/site/package.json'));
+  assert.ok(!Object.keys(p.scripts ?? {}).some((k) => /push/.test(k)), 'no push script');
+  assert.equal(p.scripts['db:generate'], 'drizzle-kit generate');
+  for (const [k, v] of Object.entries({ ...p.dependencies, ...p.devDependencies })) assert.match(v, /^\d+\.\d+\.\d+$/, k);
+  for (const k of ['drizzle-kit', 'drizzle-orm', 'wrangler']) assert.ok(p.devDependencies[k], k);
+});
+
+test('Cloudflare publishes only site/public and reads the generated migrations', () => {
+  const w = read('templates/site/wrangler.toml');
+  assert.match(w, /pages_build_output_dir = "public"/);
+  assert.match(w, /migrations_dir = "migrations"/);
+  assert.match(w, /binding = "DB"/);
+  assert.match(read('templates/site/drizzle.config.ts'), /out: '\.\/migrations'/);
+});
+
+test('the site template carries nothing from IJE and no em dashes', () => {
+  for (const f of [...walk('templates/site'), 'templates/site-deploy.yml']) {
+    const t = read(f);
+    assert.ok(!/\bIje\b|\bIJE\b/.test(t) && !/lagos|danfo/i.test(t), f);
+    assert.ok(!t.includes('—'), `${f} has an em dash`);
+  }
+});

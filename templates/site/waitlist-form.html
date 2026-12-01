@@ -1,0 +1,43 @@
+<!-- Waitlist form. Paste into public/index.html where the signup belongs, then replace the three REPLACE_WITH values. -->
+<form id="waitlist" method="post" action="/api/waitlist">
+  <label for="wl-email">Email</label>
+  <input id="wl-email" name="email" type="email" autocomplete="email" required maxlength="254">
+
+  <label for="wl-answer">REPLACE_WITH_QUESTION <span>(optional)</span></label>
+  <input id="wl-answer" name="answer" type="text" maxlength="500">
+
+  <input type="hidden" name="source" id="wl-source">
+  <div class="cf-turnstile" data-sitekey="REPLACE_WITH_SITE_KEY"></div>
+
+  <button type="submit">Join the waitlist</button>
+  <p id="wl-error" role="alert" hidden></p>
+</form>
+<p id="wl-thanks" hidden>You're on the list. We'll email you when it's ready.</p>
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+  // keep where the visitor came from, then send without leaving the page
+  document.getElementById('wl-source').value = new URLSearchParams(location.search).get('utm_source') || '';
+  document.getElementById('waitlist').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const error = document.getElementById('wl-error');
+    error.hidden = true;
+    form.querySelector('button').disabled = true;
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+      const body = await res.json();
+      if (body.ok) {
+        form.hidden = true;
+        document.getElementById('wl-thanks').hidden = false;
+        return;
+      }
+      error.textContent = body.error;
+    } catch {
+      error.textContent = 'Something went wrong. Please try again.';
+    }
+    error.hidden = false;
+    form.querySelector('button').disabled = false;
+    if (window.turnstile) window.turnstile.reset();
+  });
+</script>
