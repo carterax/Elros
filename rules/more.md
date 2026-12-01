@@ -9,7 +9,9 @@ Use the fastest, cheapest route that works, in this order:
 2. playwright-cli, for anything that doesn't need their logged-in accounts.
 3. Claude in Chrome, only for what needs their real logged-in browser and has no connector (a Meta ad account is the usual case). It is the slowest and uses the most of their plan.
 
-When a task needs a connector or Claude in Chrome they don't have yet, name it, say in one line why it's the best route, and walk them through adding it then. Connectors: their Claude settings, or `claude mcp add`. Claude in Chrome: they clicks "Add to Chrome" in the Chrome Web Store and signs in; check it's connected.
+When a task needs a connector or Claude in Chrome they don't have yet, name it, say in one line why it's the best route, and walk them through adding it then. Connectors: their Claude settings, or `claude mcp add`. Claude in Chrome: they click "Add to Chrome" in the Chrome Web Store and sign in; check it's connected.
+
+Anything done by hand outside the code (hosting and DNS settings, dashboards, online forms, App Store or Play Store submission): offer to do it for them in their browser with Claude in Chrome instead of handing over steps. If Claude in Chrome isn't set up, say you can do it once they connect it, and walk them through that.
 
 For every route:
 - Claude in Chrome: before each task, list the connected browsers, tell them which profile you'd use, and wait for their yes for that task.
@@ -24,6 +26,10 @@ Apify, for data from websites:
 - Public data only. No personal data about private individuals, no scraping behind their logins.
 
 Mobbin: before designing a new page or flow, offer Mobbin research (the `mobbin-research` skill) if they have a Mobbin account.
+
+## Starting a company
+
+When they're starting a new company, run the `kickoff` skill before anything else. It ends with the landing page built through the loop. Once a `DESIGN.md` exists (or `brand/DESIGN.md` during kickoff), every preview and screen change follows it.
 
 ## Backend and database
 

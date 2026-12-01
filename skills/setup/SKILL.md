@@ -19,7 +19,7 @@ First, ask once: "have you built software before, or is this your first time?" S
 
 1. **Apple's command line tools.** Check `xcode-select -p`. If missing, hand them `xcode-select --install` and say a window pops up; they click Install and wait a few minutes.
 2. **Homebrew** (installs the other tools). Check `command -v brew`. If missing, hand them the install line from https://brew.sh. Warn them: it asks for their Mac password, and nothing shows on screen while they type it. That's normal.
-3. **Base tools.** `brew install git node gh`. Check with `git --version`, `node --version` (20 or newer) and `gh --version`.
+3. **Base tools.** `brew install git node gh`. Check with `git --version`, `node --version` (22.12 or newer, which Cloudflare's tools need; `brew upgrade node` if older) and `gh --version`.
 4. **GitHub login.** Check `gh auth status`. If logged out, hand them `gh auth login --web -h github.com -p https`. They copy the code it shows, press Enter, and finish in the browser.
 5. **Playwright** (lets you test websites like a person would).
    - `npm i -g @playwright/cli@0.1.25`
@@ -44,6 +44,7 @@ First, ask once: "have you built software before, or is this your first time?" S
 ## Once per project
 
 10. **What and where.** Ask in plain words: is it a website, a phone app, or something with no screen? Does it exist yet, and where?
+    - First ask whether this is a new company. If yes, a working name is fine for now; kickoff picks the real one and renames the GitHub repo.
     - **New project.** Agree a short name. Make the folder, then:
       - `git init -b main`
       - copy `<Plugin folder>/templates/gitignore` to `.gitignore`
@@ -51,6 +52,7 @@ First, ask once: "have you built software before, or is this your first time?" S
       - if there's a `package.json` whose test script is npm's placeholder ("no test specified"), remove that script, so GitHub's check doesn't fail on it
       - make the first commit on main (the one time that's allowed: the repo has no commits yet)
       - `gh repo create <name> --private --source . --push`
+      - if it's a new company, offer kickoff next: "next is kickoff: we turn your idea into a brief, a name, a brand and a live landing page". It runs from the `kickoff` skill.
     - **Existing project.** Add the `.gitignore` lines and the workflow through the normal loop: a branch called `setup/elros`, `stage.mjs acs-agreed`, then `stage.mjs tested --no-preview "setup files"`, then a PR to main.
     - **Phone app.** Also offer:
       - Xcode, from the App Store. It's a large download, so suggest leaving it running.

@@ -15,7 +15,7 @@ test('setup carries every decided install and step', () => {
     'superpowers@claude-plugins-official', 'ponytail@ponytail', 'impeccable@impeccable',
     'design-taste-frontend', 'better-ui', 'better-typography', 'ayghri/i-have-adhd', 'skills@1.9.1',
     'api.mobbin.com/mcp', 'allowlist.mjs', 'templates/gitignore', 'templates/pr-checks.yml',
-    'branches/main/protection', 'enforce_admins', 'mattpocock/skills -g -a claude-code -s grilling grill-me', 'have you built software before', '--no-preview',
+    'branches/main/protection', 'enforce_admins', 'mattpocock/skills -g -a claude-code -s grilling grill-me', 'have you built software before', 'kickoff', 'new company', '22.12', '--no-preview',
     'get.maestro.mobile.dev', "you're set, tell me what you want to build",
   ]) assert.ok(text.includes(s), s);
 });

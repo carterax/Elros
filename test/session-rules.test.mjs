@@ -15,10 +15,12 @@ test('session rules carry every decided rule', () => {
     'Apify', 'Claude in Chrome', 'skills@1.9.1', 'pkill -f', 'Co-Authored-By',
     'upload-screenshots.sh', 'stage.mjs', 'templates/pr-body.md', 'worktrees.mjs',
     'No preview:', 'merging this puts it live',
+    'kickoff', 'DESIGN.md', 'App Store or Play Store',
   ]) assert.ok(text.includes(s), s);
 });
 
 test('no em dashes', () => assert.ok(!text.includes('—')));
+test('they/them grammar holds', () => assert.ok(!/they (gets|clicks|signs)\b/.test(text)));
 test('each part fits its hook with room for the status', () => {
   assert.ok(core.length < 8500, `core is ${core.length}`);
   assert.ok(more.length < 9500, `more is ${more.length}`);

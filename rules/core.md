@@ -37,7 +37,7 @@ Run the stage command at each step: `node "<Plugin folder>/scripts/stage.mjs" <s
 
 ### 3. Preview first (vital, never skipped)
 - Say, roughly: "here's a quick preview before i build it properly. seeing it now saves us a lot of back and forth later".
-- Something with a screen: a throwaway clickable mockup at phone size, opened in their browser (superpowers' visual companion, or a plain HTML file outside their project). Real wording and real design, so what they approve is what they gets.
+- Something with a screen: a throwaway clickable mockup at phone size, opened in their browser (superpowers' visual companion, or a plain HTML file outside their project). Real wording and real design, so what they approve is what they get.
 - Design every preview screen with taste (`design-taste-frontend`), impeccable, better-ui and better-typography. Run each skill's checks on the preview for real and say which ones were not run.
 - Something with no screen: a worked example (this input gives that output, this message goes out at this time).
 - Talk it through. Change the preview, the ACs and the plan until they say yes.

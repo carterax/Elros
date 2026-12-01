@@ -7,3 +7,5 @@ node_modules/
 .DS_Store
 .playwright-cli/
 qa/*.png
+.dev.vars
+brand/

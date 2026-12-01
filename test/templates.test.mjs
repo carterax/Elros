@@ -13,7 +13,7 @@ test('the checks workflow has the job the branch protection requires', () => {
 
 test('the gitignore template keeps secrets out but the example in', () => {
   const g = read('templates/gitignore').split('\n');
-  for (const line of ['.env', '.env.*', '!.env.example', '*.pem', '*.key', 'node_modules/', '.playwright-cli/', 'qa/*.png'])
+  for (const line of ['.env', '.env.*', '!.env.example', '*.pem', '*.key', 'node_modules/', '.playwright-cli/', 'qa/*.png', 'brand/', '.dev.vars'])
     assert.ok(g.includes(line), line);
 });
 

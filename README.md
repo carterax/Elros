@@ -52,6 +52,23 @@ Setup installs everything else and walks you through the few things only you can
 - **Approval prompts.** If Claude Code asks you to approve something that throws away work, only say yes if you asked for that.
 - **ADHD mode** is on in every chat, so replies lead with what to do next. Type "stop adhd mode" to turn it off for that chat.
 - **Passwords and card details** are never typed by Claude. You type those yourself.
+- **Clicking around websites.** Anything done by hand outside the code (Cloudflare or DNS settings, dashboards, online forms, App Store or Play Store submission), Claude offers to do for you in your browser with Claude in Chrome. If you haven't connected it yet, Claude walks you through it once.
+
+## Kickoff
+
+Starting a new company? Say so (or say yes when setup asks), and Claude runs kickoff before anything else. It ends with four things: a company brief, a name you checked, a brand written down as `DESIGN.md`, and a landing page live on your own domain with a working waitlist.
+
+1. **Brief.** Claude grills the idea, a round of questions at a time, until who it's for, the problem, the promise and how it makes money are clear.
+2. **Name.** Proposals, then checks on each: is the domain free, are the Instagram, X and TikTok handles free, and a quick trademark search (not legal advice).
+3. **Taste library.** You bring sites you love with a one-line reaction each. Claude adds suggestions from Awwwards, Dribbble, Pinterest and Mobbin, and keeps only the ones you like. They go into a small gallery app on your computer.
+4. **Directions.** Claude turns your library into 5 to 8 distinct looks, each with colours, type and a brief. You keep 3 to 5.
+5. **Variants.** One landing page per look, you pick a look, then ten variations of it. You pick one, or mix parts of several.
+6. **Brand.** A logo Claude draws, images from fal.ai, and `DESIGN.md`, which every later screen follows.
+7. **Landing page.** Built through the normal loop, hosted on Cloudflare, with a waitlist that stops bots. Merging puts it live.
+
+**Accounts and costs.** GitHub (free), Cloudflare (free plan, commercial use allowed), fal.ai (pay per image, roughly $2 to $5 for a whole kickoff) and a domain (roughly $10 to $15 a year). Claude states the cost and waits for your yes before anything is spent.
+
+**Your brand folder stays private.** Kickoff works in a `brand/` folder that is never committed, because it holds your business plan and screenshots of other people's sites. It lives only on your computer, so keep a backup. The gallery app shows reference screenshots through thum.io when you didn't add your own.
 
 ## How every change is made
 
@@ -83,6 +100,7 @@ A hook checks every shell command Claude runs before it runs.
 - a merge that isn't a squash, bypasses checks, has failing or pending checks, or comes before the review loop was offered
 - deleting the project on GitHub, removing the protection on `main`, or merging and moving branches through GitHub's API
 - a database schema change without its generated migration, `drizzle-kit push`, and hand-run SQL that changes a database
+- changing the live Cloudflare database or publishing the site by hand (`wrangler d1 migrations apply --remote`, `wrangler pages deploy`, `wrangler d1 execute` with a write). Both happen only through the deploy that runs when a PR merges
 
 **Asks you first**
 
@@ -173,9 +191,11 @@ npm test
 | `hooks/` | the SessionStart hook (rules, ADHD mode, status of open work) and the PreToolUse guard on Bash |
 | `lib/` | the guard's rule table, shell parser, per-branch stages, secret, PR body and migration checks |
 | `rules/` | the session rules Claude follows, loaded at every session start |
-| `skills/` | `setup`, and `mobbin-research` for researching how top apps design a screen |
-| `scripts/` | the stage command, the screenshot uploader, worktree listing and the allowlist writer |
+| `skills/` | `setup`, `kickoff` (one file per step in `skills/kickoff/steps/`), and `mobbin-research` for researching how top apps design a screen |
+| `scripts/` | the stage command, the screenshot uploader, worktree listing, the allowlist writer and the brand data check |
 | `templates/` | the `.gitignore`, the GitHub check and the pull request body setup and the loop use |
+| `templates/variation-app/` | the kickoff gallery: references and design directions with their variants side by side (Vite) |
+| `templates/site/`, `templates/site-deploy.yml` | the landing page starter: waitlist on Cloudflare D1 with Turnstile, generated migrations, and the deploy that runs on merge |
 | `test/` | one test file per piece, run with `node --test` |
 
 The design and the reasons behind each rule are in [docs/design.md](docs/design.md).
