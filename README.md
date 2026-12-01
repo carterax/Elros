@@ -87,15 +87,42 @@ A hook checks every shell command Claude runs before it runs.
 
 If the guard can't check a command (it crashed, timed out, or setup isn't finished), it refuses or asks. It never lets the command through unchecked.
 
+## Skills
+
+### Required
+
+Setup installs all of these. The loop calls on them at fixed steps, so leaving one out breaks a step.
+
+| Skill or plugin | What it does for you | From |
+| --- | --- | --- |
+| superpowers (plugin) | agrees the checks with you, shows the preview, plans and builds test-first, and verifies before anything is called done | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) |
+| impeccable (plugin) | designs and reviews every preview and every screen change | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) |
+| design-taste-frontend | keeps previews, new pages and redesigns from looking like a template | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) |
+| better-ui | polishes corners, shadows, icons and alignment on every screen change | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) |
+| better-typography | sets text sizes, spacing and line breaks on every screen change | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) |
+| ponytail (plugin) | keeps each change as small as it can be, so there's less to break | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) |
+| i-have-adhd | makes every reply lead with the next thing to do ("stop adhd mode" turns it off for a chat) | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) |
+| playwright-cli | lets Claude click through your website in a real browser to test it | [@playwright/cli](https://www.npmjs.com/package/@playwright/cli) |
+
+If superpowers, impeccable, ponytail, i-have-adhd or playwright-cli is missing, every new chat says setup isn't finished. The three design skills aren't checked that way, but every preview and screen change uses them.
+
+### Not required
+
+Nothing breaks without these. They're offered when a task can use them.
+
+| Skill or tool | When it comes up |
+| --- | --- |
+| mobbin-research | ships with elros. Before a new page or flow, Claude offers research on how top apps design it. It needs a [Mobbin](https://mobbin.com) account, so setup adds the Mobbin connector only if you have one. |
+| skills from [skills.sh](https://skills.sh) | at the start of a task Claude may suggest up to two that fit it. Only skills with 1,000+ installs from known makers, and only installed on your yes. |
+| connectors (Apify, Linear and others) and Claude in Chrome | added the first time a task needs one, like pulling data from websites or changing something in an online tool. Claude says why first and walks you through it. |
+
 ## What setup installs
 
 **Once per computer**
 
 - Apple's command line tools, Homebrew, then `git`, `node` and `gh` through Homebrew
 - a GitHub login through `gh auth login`
-- [`@playwright/cli`](https://www.npmjs.com/package/@playwright/cli), so Claude can test websites like a person would
-- the plugins [superpowers](https://github.com/anthropics/claude-plugins-official), [ponytail](https://github.com/DietrichGebert/ponytail) and [impeccable](https://github.com/pbakaus/impeccable)
-- the skills design-taste-frontend ([Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)), better-ui and better-typography ([jakubkrehel/skills](https://github.com/jakubkrehel/skills)), and i-have-adhd ([ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd))
+- the [required skills and plugins](#required), including playwright-cli and its browser
 - the Mobbin connector, only if you have a Mobbin account
 - an allowlist in `~/.claude/settings.json` so routine commands don't ask for approval each time (see below)
 
