@@ -1,6 +1,6 @@
-# by-the-book
+# elros
 
-A Claude Code plugin that makes Claude build things the safe way, every time. It is made for people who have never written code.
+elros is a Claude Code plugin that makes Claude build things the safe way, every time. It is made for people who have never written code.
 
 You say what you want in your own words. Claude agrees with you what "done" looks like, shows you a quick preview, builds it, tests it, and puts it up for review on GitHub with screenshots. Nothing goes into your project until you say yes.
 
@@ -15,17 +15,19 @@ If you ask for a shortcut that could break things, Claude answers "i would never
 
 ## Install
 
+Inside Claude Code the plugin is still called by-the-book, so that's the name in the commands below.
+
 1. In the Claude Code chat in VS Code, type these two lines, one at a time.
 
    ```
-   /plugin marketplace add carterax/Elros
+   /plugin marketplace add carterax/elros
    /plugin install by-the-book@by-the-book
    ```
 
    If Claude says it doesn't know `/plugin`, open VS Code's terminal (menu **Terminal**, then **New Terminal**) and paste this instead.
 
    ```
-   curl -fsSL https://claude.ai/install.sh | bash && "$HOME/.local/bin/claude" plugin marketplace add carterax/Elros && "$HOME/.local/bin/claude" plugin install by-the-book@by-the-book
+   curl -fsSL https://claude.ai/install.sh | bash && "$HOME/.local/bin/claude" plugin marketplace add carterax/elros && "$HOME/.local/bin/claude" plugin install by-the-book@by-the-book
    ```
 
 2. Close the Claude chat and open a new one.
