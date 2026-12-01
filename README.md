@@ -18,14 +18,14 @@ If you ask for a shortcut that could break things, Claude answers "i would never
 1. In the Claude Code chat in VS Code, type these two lines, one at a time.
 
    ```
-   /plugin marketplace add carterax/by-the-book
+   /plugin marketplace add carterax/Elros
    /plugin install by-the-book@by-the-book
    ```
 
    If Claude says it doesn't know `/plugin`, open VS Code's terminal (menu **Terminal**, then **New Terminal**) and paste this instead.
 
    ```
-   curl -fsSL https://claude.ai/install.sh | bash && "$HOME/.local/bin/claude" plugin marketplace add carterax/by-the-book && "$HOME/.local/bin/claude" plugin install by-the-book@by-the-book
+   curl -fsSL https://claude.ai/install.sh | bash && "$HOME/.local/bin/claude" plugin marketplace add carterax/Elros && "$HOME/.local/bin/claude" plugin install by-the-book@by-the-book
    ```
 
 2. Close the Claude chat and open a new one.
