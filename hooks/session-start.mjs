@@ -6,6 +6,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildStatus, listWorktrees, missingPlugins } from '../lib/status.mjs';
 import { readAllStages } from '../lib/stage.mjs';
+import { readKickoff } from '../lib/kickoff.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url)).replace(/\/$/, '');
 const PATH = `/opt/homebrew/bin:/usr/local/bin:${process.env.PATH ?? ''}`;
@@ -46,13 +47,16 @@ if (!existsSync(adhd)) missing.push('ADHD mode');
 const inRepo = git && (await quiet(run(cwd, 'git', ['rev-parse', '--git-common-dir']).then((s) => resolve(cwd, s.trim())), null));
 let status;
 if (inRepo) {
-  const [prs, branch, dirty, worktrees] = await Promise.all([
+  const [prs, branch, dirty, worktrees, top, site] = await Promise.all([
     gh ? quiet(run(cwd, 'gh', ['pr', 'list', '--author', '@me', '--state', 'open', '--json', 'number,title,headRefName,baseRefName']).then(JSON.parse), []) : [],
     quiet(run(cwd, 'git', ['symbolic-ref', '--quiet', '--short', 'HEAD']).then((s) => s.trim()), null),
     quiet(run(cwd, 'git', ['status', '--porcelain']).then((s) => s.split('\n').filter(Boolean)), []),
     quiet(listWorktrees(cwd), []),
+    quiet(run(cwd, 'git', ['rev-parse', '--show-toplevel']).then((s) => s.trim()), null),
+    quiet(run(cwd, 'git', ['ls-files', 'site/public/index.html']).then((s) => s.trim() !== ''), false),
   ]);
-  status = buildStatus({ prs, stages: readAllStages(inRepo), dirty, branch, worktrees, missing });
+  const kickoff = top ? readKickoff(top, site) : null;
+  status = buildStatus({ prs, stages: readAllStages(inRepo), dirty, branch, worktrees, missing, kickoff });
 } else {
   status = buildStatus({ prs: [], stages: {}, dirty: [], branch: null, worktrees: [], missing });
 }

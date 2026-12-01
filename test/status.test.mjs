@@ -56,3 +56,15 @@ test('missingPlugins reads installed_plugins.json', () => {
   assert.deepEqual(missingPlugins(installed), ['impeccable']);
   assert.deepEqual(missingPlugins(null), ['superpowers', 'ponytail', 'impeccable']);
 });
+
+test('a kickoff step shows and is the next step when nothing else is open', () => {
+  const s = buildStatus({ ...base, kickoff: { n: 2, label: 'pick and check the name' } });
+  assert.match(s, /Kickoff: step 2 of 7, pick and check the name/);
+  assert.match(next({ kickoff: { n: 2, label: 'pick and check the name' } }), /kickoff step 2: pick and check the name/);
+});
+
+test('open PRs still come before kickoff', () => {
+  assert.match(next({ kickoff: { n: 7, label: 'x' }, prs: [{ number: 5, title: 't', headRefName: 'a', baseRefName: 'main' }] }), /PR #5/);
+});
+
+test('no kickoff, no kickoff line', () => assert.doesNotMatch(buildStatus(base), /Kickoff/));
