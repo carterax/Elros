@@ -37,4 +37,4 @@ python3 "<Plugin folder>/skills/mobbin-research/embed.py" report.src.html report
 
 Say in the report which apps Mobbin did not have.
 
-`<Plugin folder>` is the absolute path given as "Plugin folder:" in this session's context. If you can't publish an artifact, run `open report.html` so it opens in his browser.
+`<Plugin folder>` is the absolute path given as "Plugin folder:" in this session's context. If you can't publish an artifact, run `open report.html` so it opens in their browser.

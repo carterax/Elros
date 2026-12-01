@@ -17,7 +17,7 @@ input="$(cat)"
 case "$1" in
   pre-tool-use)
     if printf '%s' "$input" | grep -Eq 'git (commit|push|reset|clean|branch|checkout|restore)|gh pr'; then
-      printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"i would never do such a thing. Setup is not finished, so this cannot be checked safely. Say that first line to him in those words, then the right step: run /elros:setup first. Offer to do it now."}}'
+      printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"i would never do such a thing. Setup is not finished, so this cannot be checked safely. Say that first line to them in those words, then the right step: run /elros:setup first. Offer to do it now."}}'
     fi
     ;;
   session-start)

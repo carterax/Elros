@@ -1,5 +1,7 @@
 # elros design
 
+> Written when elros was built for one friend who had never written code, so it says "he" and "the friend". elros is now for founders at any level. The rules say "they", and setup asks how much the user has built before.
+
 A Claude Code plugin that makes a first-time builder's Claude follow one way of shipping changes (branch, test, PR with proof, optional review, merge) and calls him to order when he asks for anything else.
 
 Date 2026-11-27. Name `elros` (working name was by-the-book).

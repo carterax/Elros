@@ -10,7 +10,7 @@ Every change goes the same way. You and Claude agree what done means. You see a 
 
 Ask for a shortcut like "just push it" or "skip the tests", and Claude answers "i would never do such a thing" and shows you the right way instead. Hooks enforce that, so it isn't advice Claude can be talked out of.
 
-You don't need to know git, GitHub or the terminal. Setup installs everything and explains each step in plain words.
+You don't need to know git, GitHub or the terminal. Setup asks how much you've built before, installs everything, and explains as much as you need. If you already code, Claude talks to you like an engineer on the team.
 
 ## What you need
 
@@ -57,7 +57,7 @@ Setup installs everything else and walks you through the few things only you can
 
 Every change goes through the same eight steps. Claude records which step each branch is on, and the plugin's hooks refuse to skip ahead.
 
-1. **Agree what done means.** Claude writes 2 to 5 plain checks with you, like "on the sign-up page, entering an email shows the welcome screen". Then it starts a fresh branch off `main`.
+1. **Agree what done means.** For anything new, Claude first grills you on the idea, a round of questions at a time, each with its recommended answer, until you both know what to build and why. Then it writes 2 to 5 plain checks with you, like "on the sign-up page, entering an email shows the welcome screen". Then it starts a fresh branch off `main`.
 2. **Suggest skills.** Claude may suggest up to two well-known skills from [skills.sh](https://skills.sh) for the task. It installs them only on your yes.
 3. **Preview.** You see a clickable mockup (or a worked example for something with no screen) and change it until you're happy. Only your yes starts the build.
 4. **Build.** Claude builds all of the approved preview.
@@ -106,6 +106,7 @@ Setup installs all of these. The loop calls on them at fixed steps, so leaving o
 | better-typography | sets text sizes, spacing and line breaks on every screen change | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) |
 | ponytail (plugin) | keeps each change as small as it can be, so there's less to break | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) |
 | i-have-adhd | makes every reply lead with the next thing to do ("stop adhd mode" turns it off for a chat) | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) |
+| grilling and grill-me | question every new idea before it's built, a round at a time, with a recommended answer on each. Say "grill me" whenever you want an idea pushed on | [mattpocock/skills](https://github.com/mattpocock/skills) |
 | playwright-cli | lets Claude click through your website in a real browser to test it | [@playwright/cli](https://www.npmjs.com/package/@playwright/cli) |
 
 If superpowers, impeccable, ponytail, i-have-adhd or playwright-cli is missing, every new chat says setup isn't finished. The three design skills aren't checked that way, but every preview and screen change uses them.
