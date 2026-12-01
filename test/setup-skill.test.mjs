@@ -15,7 +15,7 @@ test('setup carries every decided install and step', () => {
     'superpowers@claude-plugins-official', 'ponytail@ponytail', 'impeccable@impeccable',
     'design-taste-frontend', 'better-ui', 'better-typography', 'ayghri/i-have-adhd', 'skills@1.9.1',
     'api.mobbin.com/mcp', 'allowlist.mjs', 'templates/gitignore', 'templates/pr-checks.yml',
-    'branches/main/protection', 'enforce_admins', 'gh repo create by-the-book', '--no-preview',
+    'branches/main/protection', 'enforce_admins', 'gh repo create elros', '--no-preview',
     'get.maestro.mobile.dev', "you're set, tell me what you want to build",
   ]) assert.ok(text.includes(s), s);
 });

@@ -6,7 +6,7 @@ const base = { prs: [], stages: {}, dirty: [], branch: 'main', worktrees: [], mi
 const next = (over) => /Next step: (.+)/.exec(buildStatus({ ...base, ...over }))[1];
 
 test('missing setup comes first', () => {
-  assert.match(next({ missing: ['gh login'], prs: [{ number: 3, title: 't', headRefName: 'a', baseRefName: 'dev' }] }), /by-the-book:setup/);
+  assert.match(next({ missing: ['gh login'], prs: [{ number: 3, title: 't', headRefName: 'a', baseRefName: 'dev' }] }), /elros:setup/);
 });
 
 test('a PR not aimed at main comes next', () => {

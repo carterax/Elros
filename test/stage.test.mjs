@@ -53,7 +53,7 @@ test('an unknown stage is refused', () => {
 test('branch names with slashes get a safe file and round-trip', () => {
   const d = dir();
   setStage(d, 'feat/sign-up', 'acs-agreed');
-  assert.equal(stagePath(d, 'feat/sign-up'), join(d, 'by-the-book', 'feat%2Fsign-up.json'));
+  assert.equal(stagePath(d, 'feat/sign-up'), join(d, 'elros', 'feat%2Fsign-up.json'));
   assert.ok(existsSync(stagePath(d, 'feat/sign-up')));
   assert.deepEqual(readAllStages(d), { 'feat/sign-up': 'acs-agreed' });
 });

@@ -15,19 +15,17 @@ If you ask for a shortcut that could break things, Claude answers "i would never
 
 ## Install
 
-Inside Claude Code the plugin is still called by-the-book, so that's the name in the commands below.
-
 1. In the Claude Code chat in VS Code, type these two lines, one at a time.
 
    ```
    /plugin marketplace add carterax/elros
-   /plugin install by-the-book@by-the-book
+   /plugin install elros@elros
    ```
 
    If Claude says it doesn't know `/plugin`, open VS Code's terminal (menu **Terminal**, then **New Terminal**) and paste this instead.
 
    ```
-   curl -fsSL https://claude.ai/install.sh | bash && "$HOME/.local/bin/claude" plugin marketplace add carterax/elros && "$HOME/.local/bin/claude" plugin install by-the-book@by-the-book
+   curl -fsSL https://claude.ai/install.sh | bash && "$HOME/.local/bin/claude" plugin marketplace add carterax/elros && "$HOME/.local/bin/claude" plugin install elros@elros
    ```
 
 2. Close the Claude chat and open a new one.
@@ -134,7 +132,7 @@ Nothing breaks without these. They're offered when a task can use them.
 
 ### About the allowlist
 
-Setup adds `Bash(git *)`, `Bash(gh *)`, `Bash(npm *)`, `Bash(npx *)`, `Bash(node *)`, `Bash(playwright-cli *)` and the plugin's own scripts to your Claude Code allowlist. That means Claude runs those commands without asking you. The guard above still checks every one of them. Your old settings are backed up once to `~/.claude/settings.json.bak-by-the-book`.
+Setup adds `Bash(git *)`, `Bash(gh *)`, `Bash(npm *)`, `Bash(npx *)`, `Bash(node *)`, `Bash(playwright-cli *)` and the plugin's own scripts to your Claude Code allowlist. That means Claude runs those commands without asking you. The guard above still checks every one of them. Your old settings are backed up once to `~/.claude/settings.json.bak-elros`.
 
 ## Limits
 
@@ -148,11 +146,11 @@ Setup adds `Bash(git *)`, `Bash(gh *)`, `Bash(npm *)`, `Bash(npx *)`, `Bash(node
 In the Claude Code chat, type these, one at a time.
 
 ```
-/plugin uninstall by-the-book@by-the-book
-/plugin marketplace remove by-the-book
+/plugin uninstall elros@elros
+/plugin marketplace remove elros
 ```
 
-To undo the allowlist, copy `~/.claude/settings.json.bak-by-the-book` back over `~/.claude/settings.json`.
+To undo the allowlist, copy `~/.claude/settings.json.bak-elros` back over `~/.claude/settings.json`.
 
 ## For developers
 

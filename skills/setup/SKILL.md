@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Use when he says "setup", "run setup", "get started", "install", or when the session status says setup is not finished. Installs and checks everything the by-the-book loop needs, once per computer, plus once per project.
+description: Use when he says "setup", "run setup", "get started", "install", or when the session status says setup is not finished. Installs and checks everything the elros loop needs, once per computer, plus once per project.
 ---
 
 # Setup
@@ -47,7 +47,7 @@ Get his computer and project ready for the loop. He has never written code, so:
       - if there's a `package.json` whose test script is npm's placeholder ("no test specified"), remove that script, so GitHub's check doesn't fail on it
       - make the first commit on main (the one time that's allowed: the repo has no commits yet)
       - `gh repo create <name> --private --source . --push`
-    - **Existing project.** Add the `.gitignore` lines and the workflow through the normal loop: a branch called `setup/by-the-book`, `stage.mjs acs-agreed`, then `stage.mjs tested --no-preview "setup files"`, then a PR to main.
+    - **Existing project.** Add the `.gitignore` lines and the workflow through the normal loop: a branch called `setup/elros`, `stage.mjs acs-agreed`, then `stage.mjs tested --no-preview "setup files"`, then a PR to main.
     - **Phone app.** Also offer:
       - Xcode, from the App Store. It's a large download, so suggest leaving it running.
       - Maestro, which taps through the app to test it. He pastes `curl -Ls "https://get.maestro.mobile.dev" | bash` himself.
@@ -70,12 +70,12 @@ Get his computer and project ready for the loop. He has never written code, so:
 ## Once, the first time
 
 12. **Put the plugin on his GitHub**, so it's his and not on someone else's account.
-    - Find the folder he installed from: `claude plugin marketplace list` shows the by-the-book source path, usually `~/Documents/by-the-book`. Use that folder, not the Plugin folder (Claude Code runs a copy).
-    - `gh repo create by-the-book --public --source "<that folder>" --push`
-    - `claude plugin marketplace remove by-the-book`
-    - `claude plugin marketplace add <his GitHub login>/by-the-book`
-    - `claude plugin install by-the-book@by-the-book`
-    - Skip this if the plugin is already installed from GitHub (`claude plugin marketplace list` shows a GitHub source for by-the-book).
+    - Find the folder he installed from: `claude plugin marketplace list` shows the elros source path, usually `~/Documents/elros`. Use that folder, not the Plugin folder (Claude Code runs a copy).
+    - `gh repo create elros --public --source "<that folder>" --push`
+    - `claude plugin marketplace remove elros`
+    - `claude plugin marketplace add <his GitHub login>/elros`
+    - `claude plugin install elros@elros`
+    - Skip this if the plugin is already installed from GitHub (`claude plugin marketplace list` shows a GitHub source for elros).
 
 ## Finish
 

@@ -32,7 +32,7 @@ test('session start loads the rules and says setup is missing', () => {
   assert.equal(out.hookEventName, 'SessionStart');
   assert.match(out.additionalContext, /i would never do such a thing/);
   assert.match(out.additionalContext, /Plugin folder: \//);
-  assert.match(out.additionalContext, /by-the-book:setup/);
+  assert.match(out.additionalContext, /elros:setup/);
 });
 
 test('ADHD mode is loaded from the installed skill, without frontmatter', () => {

@@ -8,19 +8,19 @@
             "type": "command",
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/run.sh\" session-start core",
             "timeout": 20,
-            "statusMessage": "Loading by-the-book"
+            "statusMessage": "Loading elros"
           },
           {
             "type": "command",
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/run.sh\" session-start more",
             "timeout": 20,
-            "statusMessage": "Loading by-the-book"
+            "statusMessage": "Loading elros"
           },
           {
             "type": "command",
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/run.sh\" session-start adhd",
             "timeout": 20,
-            "statusMessage": "Loading by-the-book"
+            "statusMessage": "Loading elros"
           }
         ]
       }

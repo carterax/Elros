@@ -15,16 +15,16 @@ const runSh = (arg, stdin) =>
 
 test('plugin.json names the plugin and its hooks', () => {
   const p = json('.claude-plugin/plugin.json');
-  assert.equal(p.name, 'by-the-book');
+  assert.equal(p.name, 'elros');
   assert.equal(p.version, '0.1.0');
   assert.equal(p.hooks, './hooks/hooks.json');
 });
 
 test('marketplace.json lists the one plugin from ./', () => {
   const m = json('.claude-plugin/marketplace.json');
-  assert.equal(m.name, 'by-the-book');
+  assert.equal(m.name, 'elros');
   assert.equal(m.plugins.length, 1);
-  assert.equal(m.plugins[0].name, 'by-the-book');
+  assert.equal(m.plugins[0].name, 'elros');
   assert.equal(m.plugins[0].source, './');
 });
 
@@ -54,5 +54,5 @@ test('without node, session-start says to run setup', () => {
   const r = runSh('session-start', '{}');
   assert.equal(r.status, 0);
   const out = JSON.parse(r.stdout);
-  assert.match(out.hookSpecificOutput.additionalContext, /run \/by-the-book:setup/);
+  assert.match(out.hookSpecificOutput.additionalContext, /run \/elros:setup/);
 });

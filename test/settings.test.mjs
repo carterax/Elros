@@ -35,10 +35,10 @@ test('the CLI backs up once and writes the allowlist', () => {
   const s = JSON.parse(readFileSync(join(home, '.claude/settings.json'), 'utf8'));
   assert.equal(s.model, 'opus');
   assert.ok(s.permissions.allow.includes('Bash(gh *)'));
-  assert.ok(existsSync(join(home, '.claude/settings.json.bak-by-the-book')));
-  assert.equal(JSON.parse(readFileSync(join(home, '.claude/settings.json.bak-by-the-book'), 'utf8')).permissions, undefined);
+  assert.ok(existsSync(join(home, '.claude/settings.json.bak-elros')));
+  assert.equal(JSON.parse(readFileSync(join(home, '.claude/settings.json.bak-elros'), 'utf8')).permissions, undefined);
   spawnSync(process.execPath, [cli, '/p'], { env: { ...process.env, HOME: home } });
-  assert.equal(JSON.parse(readFileSync(join(home, '.claude/settings.json.bak-by-the-book'), 'utf8')).permissions, undefined, 'backup kept from first run');
+  assert.equal(JSON.parse(readFileSync(join(home, '.claude/settings.json.bak-elros'), 'utf8')).permissions, undefined, 'backup kept from first run');
 });
 
 test('the CLI creates settings.json when there is none', () => {

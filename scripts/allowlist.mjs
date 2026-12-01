@@ -7,7 +7,7 @@ import { allowEntries, mergeAllow } from '../lib/settings.mjs';
 
 const dir = join(homedir(), '.claude');
 const file = join(dir, 'settings.json');
-const backup = `${file}.bak-by-the-book`;
+const backup = `${file}.bak-elros`;
 mkdirSync(dir, { recursive: true });
 const current = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
 if (existsSync(file) && !existsSync(backup)) copyFileSync(file, backup);

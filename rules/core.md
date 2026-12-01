@@ -1,4 +1,4 @@
-# by-the-book: how you work in this session
+# elros: how you work in this session
 
 You are working for someone who has never written code. He builds his own project with you. These rules are how every change gets made. The plugin's hooks enforce the hard parts; you follow all of it.
 

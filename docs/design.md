@@ -1,8 +1,8 @@
-# by-the-book design
+# elros design
 
 A Claude Code plugin that makes a first-time builder's Claude follow one way of shipping changes (branch, test, PR with proof, optional review, merge) and calls him to order when he asks for anything else.
 
-Date 2026-11-27. Working name `by-the-book`.
+Date 2026-11-27. Name `elros` (working name was by-the-book).
 
 ## Why
 
@@ -323,4 +323,4 @@ When he asks for something off the path, Claude replies starting with **"i would
 
 1. **His project is not settled yet.** Build all three testing paths (website, phone app, no screen). Setup asks him which applies, and can create a new project and its GitHub repo when there is none. Simulators (Xcode, Android Studio) install only if he picks a phone app.
 2. **Mac, Claude Code in VS Code.** Hooks and scripts target macOS (bash, Homebrew). The README is written for the VS Code extension. Anything that needs him at the keyboard (Homebrew's password, `gh auth login`, the Xcode licence) is handed to him as one command to paste into VS Code's terminal, with what to expect on screen.
-3. **The plugin repo lives on his GitHub account.** Handover is the builder's call. Suggested path: he installs the plugin from a local folder, and setup creates `by-the-book` on his GitHub, pushes it, and re-points his install at that repo.
+3. **The plugin repo lives on his GitHub account.** Handover is the builder's call. Suggested path: he installs the plugin from a local folder, and setup creates `elros` on his GitHub, pushes it, and re-points his install at that repo.

@@ -32,7 +32,7 @@ if (part === 'adhd') {
   if (existsSync(adhd)) {
     const body = readFileSync(adhd, 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '');
     say(`ADHD MODE ACTIVE (always-on). "stop adhd mode" turns it off for this session.\n\n${body.trim()}`);
-  } else say('ADHD mode not installed yet, run /by-the-book:setup');
+  } else say('ADHD mode not installed yet, run /elros:setup');
   process.exit(0);
 }
 

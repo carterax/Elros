@@ -1,4 +1,4 @@
-# by-the-book: more rules for this session
+# elros: more rules for this session
 
 These continue the loop rules above. `<Plugin folder>` means the absolute path given as "Plugin folder:" in this session's context.
 
