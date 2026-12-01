@@ -1,0 +1,36 @@
+{
+  "company": "Your company",
+  "categories": {
+    "storytelling": {
+      "name": "Storytelling",
+      "desc": "The page is a story, not a brochure. Content unfolds in chapters as you scroll: scenes enter, linger, and hand off to the next. Feeling first, information second.",
+      "vocab": ["scroll-driven narrative", "chaptered pacing", "cinematic reveals", "scene transitions", "oversized headlines", "full-bleed imagery", "slow deliberate rhythm"]
+    },
+    "structure": {
+      "name": "Good Structure",
+      "desc": "Confident information architecture. Every section knows its job, grids are strict, hierarchy is instantly legible. Study these for how to organize a lot of content without noise.",
+      "vocab": ["strict grid", "clear hierarchy", "modular sections", "generous whitespace", "numbered navigation", "consistent rhythm", "legibility first"]
+    },
+    "editorial": {
+      "name": "Editorial",
+      "desc": "Magazine DNA on the web. Print-inspired grids, expressive type, asymmetric layouts, and imagery treated like art direction rather than decoration.",
+      "vocab": ["print-inspired grid", "expressive serif", "asymmetric layout", "art-directed imagery", "pull quotes", "caption typography", "paper ground"]
+    },
+    "hotel": {
+      "name": "Boutique Hospitality",
+      "desc": "Warm, tactile, place-driven. These sites sell an atmosphere: paper textures, earthy palettes, photography that feels like memory.",
+      "vocab": ["warm paper texture", "earthy palette", "atmospheric photography", "tactile materials", "understated luxury", "place as character", "soft serif wordmarks"]
+    },
+    "cultural": {
+      "name": "Cultural",
+      "desc": "Brand worlds built around people and community. Playful grids, social lists, bold color systems.",
+      "vocab": ["social lists", "playful grid systems", "bold color blocking", "people-first photography", "modular cards", "energetic type"]
+    },
+    "experimental": {
+      "name": "Experimental",
+      "desc": "Rule-breakers. WebGL, 3D scenes, unexpected interaction. Not templates to copy wholesale, but proof of how far a page can go. Steal one moment, not the whole site.",
+      "vocab": ["WebGL scenes", "3D interaction", "non-linear navigation", "immersive audio", "cursor as character", "spectacle"]
+    }
+  },
+  "references": []
+}

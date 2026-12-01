@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>References</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <h1><span id="company"></span> <em>/</em> References</h1>
+  <nav class="sitenav">
+    <a href="./" class="on">References</a>
+    <a href="./directions.html">Directions</a>
+  </nav>
+</header>
+
+<nav class="filters" id="filters"></nav>
+<main id="main"></main>
+
+<dialog id="modal">
+  <div class="m-shot" id="mShot"></div>
+  <div class="m-body">
+    <div class="m-top"><h2 id="mTitle"></h2><span class="sub" id="mSub"></span></div>
+    <p class="m-desc" id="mDesc"></p>
+    <p class="m-note" id="mNote"></p>
+    <div id="mExtra"></div>
+    <div class="m-tags" id="mTags"></div>
+    <div class="recipe" id="mBrief"></div>
+    <div class="m-actions">
+      <button class="primary" id="btnBrief">Copy Brief</button>
+      <button id="btnPrompt">Copy Image Prompt</button>
+      <button id="btnLive">Load Live Preview</button>
+      <a id="btnVisit" target="_blank" rel="noopener">Visit ↗</a>
+      <button id="btnClose">Close</button>
+    </div>
+  </div>
+</dialog>
+
+<script type="module" src="/src/references.js"></script>
+</body>
+</html>
