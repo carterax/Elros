@@ -24,11 +24,11 @@ test('the seven steps, in order', () => {
 
 test('no brand folder means no kickoff, even with a site and a DESIGN.md', () => {
   const dir = repo({ 'site/public/index.html': '<h1>x</h1>', 'DESIGN.md': '# d' });
-  assert.equal(readKickoff(dir, true), null);
+  assert.equal(readKickoff(dir, true, false), null);
 });
 
 test('an empty brand folder starts at the brief', () => {
-  assert.deepEqual(readKickoff(repo({ 'brand/x/': '' }), false), { n: 1, label: 'agree the company brief' });
+  assert.deepEqual(readKickoff(repo({ 'brand/x/': '' }), false, true), { n: 1, label: 'agree the company brief' });
 });
 
 test('each signal moves to the next step', () => {
@@ -51,13 +51,13 @@ test('brand files on disk drive the step', () => {
     'brand/picks.json': JSON.stringify({ direction: 'b', variant: 'variants/b/taste-1.html' }),
     'brand/DESIGN.md': '# d',
   });
-  assert.equal(readKickoff(dir, false).n, 7);
-  assert.equal(readKickoff(dir, true), null);
+  assert.equal(readKickoff(dir, false, true).n, 7);
+  assert.equal(readKickoff(dir, true, true), null);
 });
 
 test('broken JSON in brand/ reads as not done, never throws', () => {
   const dir = repo({ 'brand/brief.md': 'b', 'brand/name.md': 'n', 'brand/variation-app/data/references.json': '{not json' });
-  assert.equal(readKickoff(dir, false).n, 3);
+  assert.equal(readKickoff(dir, false, true).n, 3);
 });
 
 test('the SessionStart hook prints the kickoff step for a repo with brand/', async () => {
@@ -70,4 +70,29 @@ test('the SessionStart hook prints the kickoff step for a repo with brand/', asy
     env: { HOME: mkdtempSync(join(tmpdir(), 'home-')), PATH: process.env.PATH },
   });
   assert.match(JSON.parse(r.stdout).hookSpecificOutput.additionalContext, /Kickoff: step 2 of 7, pick and check the name/);
+});
+
+test('a brand folder that is not kickoff\'s is left alone', () => {
+  assert.equal(readKickoff(repo({ 'brand/logo.svg': '<svg/>' }), false, false), null);
+});
+
+test('a brief marks brand/ as kickoff\'s even when git does not ignore it', () => {
+  assert.equal(readKickoff(repo({ 'brand/brief.md': 'b' }), false, false).n, 2);
+});
+
+test('a live site ends kickoff, even when brand/ later lost files', () => {
+  assert.equal(readKickoff(repo({ 'brand/brief.md': 'b', 'brand/name.md': 'n' }), true, true), null);
+});
+
+test('a session started in a subfolder of a live company shows no kickoff', async () => {
+  const { spawnSync, execFileSync } = await import('node:child_process');
+  const dir = repo({ 'brand/brief.md': 'b', 'site/public/index.html': '<h1>x</h1>' });
+  const g = (...a) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...a], { cwd: dir });
+  g('init', '-q', '-b', 'main'); g('add', 'site'); g('commit', '-q', '-m', 'site');
+  const root = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
+  const r = spawnSync('bash', [`${root}/hooks/run.sh`, 'session-start', 'core'], {
+    input: JSON.stringify({ cwd: join(dir, 'site') }), encoding: 'utf8',
+    env: { HOME: mkdtempSync(join(tmpdir(), 'home-')), PATH: process.env.PATH },
+  });
+  assert.doesNotMatch(JSON.parse(r.stdout).hookSpecificOutput.additionalContext, /Kickoff:/);
 });

@@ -29,6 +29,8 @@ test('kickoff carries every decided detail', () => {
     '5 with the taste skill', '5 with impeccable', 'brand/picks.json', 'fal.ai', 'FAL_KEY', 'estimated cost',
     'Claude in Chrome', 'brand/DESIGN.md', 'preview-approved', 'templates/site', 'site-deploy.yml',
     'gh secret set', 'merging this puts it live', 'package-lock.json', 'never committed',
+    'git check-ignore', '.git/info/exclude', 'curl -sL', 'data.iana.org/rdap/dns.json', 'whois',
+    'gh repo rename --yes', 'lowercase with dashes',
   ]) assert.ok(all.includes(s), s);
 });
 

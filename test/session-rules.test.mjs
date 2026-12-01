@@ -15,7 +15,7 @@ test('session rules carry every decided rule', () => {
     'Apify', 'Claude in Chrome', 'skills@1.9.1', 'pkill -f', 'Co-Authored-By',
     'upload-screenshots.sh', 'stage.mjs', 'templates/pr-body.md', 'worktrees.mjs',
     'No preview:', 'merging this puts it live',
-    'kickoff', 'DESIGN.md', 'App Store or Play Store',
+    'kickoff', 'DESIGN.md', 'App Store or Play Store', 'wrangler d1 migrations apply DB --local',
   ]) assert.ok(text.includes(s), s);
 });
 

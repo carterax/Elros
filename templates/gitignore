@@ -8,4 +8,5 @@ node_modules/
 .playwright-cli/
 qa/*.png
 .dev.vars
-brand/
+.wrangler/
+/brand/

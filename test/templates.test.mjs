@@ -13,7 +13,7 @@ test('the checks workflow has the job the branch protection requires', () => {
 
 test('the gitignore template keeps secrets out but the example in', () => {
   const g = read('templates/gitignore').split('\n');
-  for (const line of ['.env', '.env.*', '!.env.example', '*.pem', '*.key', 'node_modules/', '.playwright-cli/', 'qa/*.png', 'brand/', '.dev.vars'])
+  for (const line of ['.env', '.env.*', '!.env.example', '*.pem', '*.key', 'node_modules/', '.playwright-cli/', 'qa/*.png', '/brand/', '.dev.vars', '.wrangler/'])
     assert.ok(g.includes(line), line);
 });
 
@@ -76,3 +76,18 @@ test('the site template carries nothing from IJE and no em dashes', () => {
     assert.ok(!t.includes('—'), `${f} has an em dash`);
   }
 });
+
+test('brand/ is ignored only at the repo root', () => assert.ok(!read('templates/gitignore').split('\n').includes('brand/')));
+
+test('the PR check also compares the kickoff site schema with its migrations', () =>
+  assert.match(read('templates/pr-checks.yml'), /hashFiles\('site\/drizzle\.config\.\*'\)/));
+
+test('the deploy keeps the Cloudflare token away from npm installs and reads only', () => {
+  const y = read('templates/site-deploy.yml');
+  assert.ok(y.indexOf('CLOUDFLARE_API_TOKEN') > y.indexOf('run: npm ci'), 'token only on the wrangler steps');
+  assert.match(y, /permissions:\s*\n\s*contents: read/);
+  assert.match(y, /wrangler pages deploy --branch main/);
+});
+
+test('the thank-you is announced to screen readers', () =>
+  assert.match(read('templates/site/waitlist-form.html'), /id="wl-thanks"[^>]*role="status"|role="status"[^>]*id="wl-thanks"/));

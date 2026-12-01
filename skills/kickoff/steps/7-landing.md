@@ -11,7 +11,7 @@ This is a normal loop task (session rules, "The loop"), with these specifics.
 
 ## Build
 
-1. Copy `<Plugin folder>/templates/site` to `site/`.
+1. Copy `<Plugin folder>/templates/site` to `site/`. In `site/wrangler.toml` set `name` to the company slug, lowercase with dashes (wrangler refuses anything else), in both places it appears.
 2. The picked variant becomes `site/public/index.html`, with its images and logo files copied into `site/public/`. Paste in `site/waitlist-form.html` where the signup belongs, styled to `DESIGN.md`, and replace its three placeholders.
 3. Copy `brand/DESIGN.md` to `DESIGN.md` at the repo root, and `brand/logo/` to `logo/`. These go in this PR; the rest of `brand/` stays out.
 4. In `site/`: `npm install`, then `npm run db:generate` (writes `site/migrations/`), then `npx wrangler d1 migrations apply DB --local`. Commit `site/package-lock.json` too; the deploy runs `npm ci`, which needs it.
@@ -20,7 +20,7 @@ This is a normal loop task (session rules, "The loop"), with these specifics.
 
 ## Test
 
-Start `npx wrangler pages dev` in `site/` with Cloudflare's Turnstile test keys in `site/.dev.vars` (`TURNSTILE_SECRET=1x0000000000000000000000000000000AA`, site key `1x00000000000000000000AA` in the form while testing; `.dev.vars` is never committed). Test every AC with playwright-cli at 390px and at desktop width, including a real signup and a repeat. Put the real site key back before the PR. Stop the server.
+Start `npx wrangler pages dev` in `site/` with Cloudflare's Turnstile test keys in `site/.dev.vars` (`TURNSTILE_SECRET=1x0000000000000000000000000000000AA`, site key `1x00000000000000000000AA` in the form while testing; `.dev.vars` is never committed). Test every AC with playwright-cli at 390px and at desktop width, including a real signup and a repeat. Keep the test site key until the Cloudflare section below makes the real one, then swap it in before the PR. Stop the server.
 
 ## Cloudflare, once
 

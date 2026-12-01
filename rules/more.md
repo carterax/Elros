@@ -43,6 +43,7 @@ Every schema change is a generated migration, committed, and applied the same wa
   4. Commit the schema file and the generated migration files together, in the same PR.
   5. The live app runs `drizzle-kit migrate` when it deploys, before the server starts.
 - Data changes (backfills, moving values) use `drizzle-kit generate --custom`, same pipeline.
+- The kickoff site's Cloudflare D1 database: step 3 is `wrangler d1 migrations apply DB --local`, and step 5 is the deploy workflow, which applies them live on merge.
 - Never: `drizzle-kit push` or any `db:push` script; hand-written `.sql` migrations; `psql` or raw SQL to change any database; editing a merged migration (generate a new one); a schema change without its migration in the same PR.
 - Each worktree gets its own local database (its own `DATABASE_URL` in that worktree's `.env`). `drizzle-kit migrate` only applies migrations newer than the last one it recorded, so a shared local database makes one branch's migration silently skip.
 - Validate every input from the browser or another service on the server (zod or the framework's validator). Trust nothing the browser sends.

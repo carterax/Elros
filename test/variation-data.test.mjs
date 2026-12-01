@@ -52,3 +52,21 @@ test('an empty company name is named', () => {
   a.references.company = ' ';
   assert.match(checkVariationData(a, () => true)[0], /company/);
 });
+
+test('a category without its vocabulary is named', () => {
+  const a = app();
+  a.references.categories = { ...a.references.categories, extra: { name: 'Extra', desc: 'd' } };
+  assert.match(checkVariationData(a, () => true)[0], /Extra|extra/);
+});
+
+test('a built-in name is not a category', () => {
+  const a = app();
+  a.references.references = [{ ...ref, cat: 'toString' }];
+  assert.match(checkVariationData(a, () => true)[0], /toString/);
+});
+
+test('references that are not a list are named', () => {
+  const a = app();
+  a.references.references = { name: 'x' };
+  assert.match(checkVariationData(a, () => true)[0], /list/);
+});

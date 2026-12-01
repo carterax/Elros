@@ -12,7 +12,7 @@
   <button type="submit">Join the waitlist</button>
   <p id="wl-error" role="alert" hidden></p>
 </form>
-<p id="wl-thanks" hidden>You're on the list. We'll email you when it's ready.</p>
+<p id="wl-thanks" role="status" tabindex="-1" hidden>You're on the list. We'll email you when it's ready.</p>
 
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
@@ -29,7 +29,9 @@
       const body = await res.json();
       if (body.ok) {
         form.hidden = true;
-        document.getElementById('wl-thanks').hidden = false;
+        const thanks = document.getElementById('wl-thanks');
+        thanks.hidden = false;
+        thanks.focus();
         return;
       }
       error.textContent = body.error;

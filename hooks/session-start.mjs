@@ -1,6 +1,6 @@
 // SessionStart: load the rules, ADHD mode and the status of open work. Never fails the session.
 import { execFile } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,7 +24,8 @@ try { cwd = JSON.parse(input).cwd || cwd; } catch {}
 // one hook each: core (folder, status, the loop), more (the other rules), adhd (ADHD mode).
 const part = process.argv[2] ?? 'core';
 const say = (text) =>
-  process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: text } }) + '\n');
+  // written synchronously: an async write to a pipe is cut off at 8,192 bytes by the process.exit that follows
+  writeSync(1, JSON.stringify({ hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: text } }) + '\n');
 const rules = (name) => { try { return readFileSync(join(root, `rules/${name}.md`), 'utf8'); } catch { return ''; } };
 const adhd = join(homedir(), '.claude/skills/i-have-adhd/SKILL.md');
 
@@ -47,15 +48,18 @@ if (!existsSync(adhd)) missing.push('ADHD mode');
 const inRepo = git && (await quiet(run(cwd, 'git', ['rev-parse', '--git-common-dir']).then((s) => resolve(cwd, s.trim())), null));
 let status;
 if (inRepo) {
-  const [prs, branch, dirty, worktrees, top, site] = await Promise.all([
+  const [prs, branch, dirty, worktrees, top] = await Promise.all([
     gh ? quiet(run(cwd, 'gh', ['pr', 'list', '--author', '@me', '--state', 'open', '--json', 'number,title,headRefName,baseRefName']).then(JSON.parse), []) : [],
     quiet(run(cwd, 'git', ['symbolic-ref', '--quiet', '--short', 'HEAD']).then((s) => s.trim()), null),
     quiet(run(cwd, 'git', ['status', '--porcelain']).then((s) => s.split('\n').filter(Boolean)), []),
     quiet(listWorktrees(cwd), []),
     quiet(run(cwd, 'git', ['rev-parse', '--show-toplevel']).then((s) => s.trim()), null),
-    quiet(run(cwd, 'git', ['ls-files', 'site/public/index.html']).then((s) => s.trim() !== ''), false),
   ]);
-  const kickoff = top ? readKickoff(top, site) : null;
+  const [site, brandIgnored] = top ? await Promise.all([
+    quiet(run(top, 'git', ['ls-files', 'site/public/index.html']).then((s) => s.trim() !== ''), false),
+    quiet(run(top, 'git', ['check-ignore', '-q', 'brand/']).then(() => true), false),
+  ]) : [false, false];
+  const kickoff = top ? readKickoff(top, site, brandIgnored) : null;
   status = buildStatus({ prs, stages: readAllStages(inRepo), dirty, branch, worktrees, missing, kickoff });
 } else {
   status = buildStatus({ prs: [], stages: {}, dirty: [], branch: null, worktrees: [], missing });

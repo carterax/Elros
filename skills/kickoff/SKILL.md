@@ -30,7 +30,7 @@ Do them in order. Each one writes a file in `brand/`, and that file is how a new
 ## How you work in kickoff
 
 - **Their taste drives the look.** You fill gaps and suggest; you never swap their references for your own picks.
-- **`brand/` is never committed.** It holds their business plan, screenshots of other people's sites and dozens of throwaway pages. The setup `.gitignore` keeps it out of git. Say once, early, that it lives only on their computer, and suggest a backup (iCloud Drive, Dropbox or an external disk).
+- **`brand/` is never committed.** It holds their business plan, screenshots of other people's sites and dozens of throwaway pages. Before writing anything there, run `mkdir -p brand && (git check-ignore -q brand/ || echo '/brand/' >> .git/info/exclude)`: setup's `.gitignore` already covers it for new projects, and this covers a repo made any other way, with no commit needed. Say once, early, that it lives only on their computer, and suggest a backup (iCloud Drive, Dropbox or an external disk).
 - **Ask before spending.** Before anything that costs money (fal.ai images, a domain) state the estimated cost and wait for their yes, then say what it actually spent. Before a big variant round, say roughly how long it takes and that it uses some of their Claude plan, and wait for their yes.
 - **Offer to do the clicking.** Anything done by hand in a website (Cloudflare, a registrar, a store listing, a form) gets offered through Claude in Chrome. If it isn't set up yet, say you can do it for them once they connect it, and walk them through that. They type passwords, card details and 2FA codes themselves.
 - **Show, then save.** Each step ends with the founder's yes on what it made, before you write its file.

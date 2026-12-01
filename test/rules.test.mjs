@@ -183,3 +183,25 @@ test('wrangler: a global flag before the subcommand still gets checked', async (
   await expectDecision('wrangler --env production pages deploy', {}, 'deny');
   await expectDecision('wrangler --config=w.toml d1 execute DB --remote --command "DROP TABLE waitlist"', {}, 'deny');
 });
+
+for (const line of [
+  'npx wrangler pages deployment create',
+  'npx wrangler d1 migrations apply DB --remote=true',
+  'npx wrangler d1 delete DB -y',
+  'npx wrangler d1 time-travel restore DB --timestamp 1700000000',
+  'wrangler d1 -c w.toml execute DB --remote --file x.sql',
+  'wrangler d1 --env prod migrations apply DB --remote',
+  'wrangler pages --cwd site deploy',
+  'node node_modules/wrangler/bin/wrangler.js pages deploy',
+  'wrangler d1 execute DB --remote --command "REPLACE INTO waitlist (email) VALUES (\'a@b.co\')"',
+  'wrangler d1 execute DB --remote --command "SELECT 1" --command "DELETE FROM waitlist"',
+]) test(`wrangler: review gap denied: ${line}`, () => expectDecision(line, {}, 'deny'));
+
+test('wrangler: listing deployments is still fine', () => expectDecision('npx wrangler pages deployment list', {}, 'allow'));
+test('sql: REPLACE INTO is a write for psql too', () => expectDecision('psql -c "REPLACE INTO t VALUES (1)"', {}, 'deny'));
+test('sql: the replace() function is not a write', () => expectDecision('psql -c "SELECT replace(name, \'a\', \'b\') FROM t"', {}, 'allow'));
+test('pr-create: a site schema change without its migration is denied', () =>
+  expectDecision('gh pr create --base main --title t --body-file /tmp/b.md', {
+    changedFiles: [{ path: 'site/schema.ts', status: 'M' }],
+    drizzle: [{ schema: ['src/db/schema.ts'], out: 'drizzle' }, { schema: ['site/schema.ts'], out: 'site/migrations' }],
+  }, 'deny', /migration/));

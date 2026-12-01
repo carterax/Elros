@@ -19,3 +19,7 @@ jobs:
         if: hashFiles('drizzle.config.*') != ''
         env: { DATABASE_URL: postgres://ci:ci@localhost:5432/ci }
         run: npx drizzle-kit generate && test -z "$(git status --porcelain | grep -E '\.sql$|_journal\.json$|_snapshot\.json$')"
+      - name: Site schema matches its migrations
+        if: hashFiles('site/drizzle.config.*') != ''
+        working-directory: site
+        run: npm ci && npx drizzle-kit generate && test -z "$(git status --porcelain -- . | grep -E '\.sql$|_journal\.json$|_snapshot\.json$')"

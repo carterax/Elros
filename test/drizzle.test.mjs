@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { readDrizzle, needsMigration } from '../lib/drizzle.mjs';
+import { readDrizzle, readDrizzleConfigs, needsMigration } from '../lib/drizzle.mjs';
+import { mkdirSync } from 'node:fs';
 
 const dirWith = (name, text) => {
   const d = mkdtempSync(join(tmpdir(), 'btb-drizzle-'));
@@ -42,4 +43,13 @@ test('an edited old migration does not count as new', () => {
 test('no schema change or no config needs nothing', () => {
   assert.equal(needsMigration([{ path: 'src/app.ts', status: 'M' }], cfg), false);
   assert.equal(needsMigration([{ path: 'src/db/schema.ts', status: 'M' }], null), false);
+});
+
+test('the kickoff site config is read too, with its paths under site/', () => {
+  const d = mkdtempSync(join(tmpdir(), 'btb-site-'));
+  mkdirSync(join(d, 'site'));
+  writeFileSync(join(d, 'site/drizzle.config.ts'), "export default defineConfig({ dialect: 'sqlite', schema: './schema.ts', out: './migrations' })");
+  assert.deepEqual(readDrizzleConfigs(d), [{ schema: ['site/schema.ts'], out: 'site/migrations' }]);
+  writeFileSync(join(d, 'drizzle.config.ts'), "export default { schema: './src/db/schema.ts', out: './drizzle' }");
+  assert.equal(readDrizzleConfigs(d).length, 2);
 });
