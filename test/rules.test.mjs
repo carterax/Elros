@@ -155,3 +155,31 @@ test('decide works on a bare argv', async () => {
   const d = await decide(['git', 'push', 'origin', 'main'], fakeProbe());
   assert.equal(d.decision, 'deny');
 });
+
+// ---- wrangler: live database and deploys only through the deploy workflow
+for (const line of [
+  'wrangler d1 migrations apply DB --remote',
+  'npx wrangler d1 migrations apply DB --remote',
+  'cd site && npx wrangler pages deploy',
+  'wrangler pages deploy public --project-name acme',
+  'npx wrangler@4.0.0 pages deploy',
+  'wrangler d1 migrations create DB add_waitlist',
+  'wrangler d1 execute DB --remote --command "DELETE FROM waitlist"',
+  'bunx wrangler d1 execute DB --local --command "insert into waitlist (email) values (\'a@b.co\')"',
+  'wrangler d1 execute DB --remote --file seed.sql',
+  'wrangler d1 execute DB --remote',
+]) test(`wrangler: denied: ${line}`, () => expectDecision(line, {}, 'deny'));
+
+for (const line of [
+  'wrangler d1 migrations apply DB --local',
+  'wrangler d1 migrations apply DB',
+  'wrangler d1 migrations list DB --remote',
+  'wrangler d1 execute DB --remote --command "SELECT count(*) FROM waitlist"',
+  'wrangler pages dev public',
+  'npx wrangler dev',
+]) test(`wrangler: allowed: ${line}`, () => expectDecision(line, {}, 'allow'));
+test('wrangler: a global flag before the subcommand still gets checked', async () => {
+  await expectDecision('wrangler -c site/wrangler.toml d1 migrations apply DB --remote', {}, 'deny');
+  await expectDecision('wrangler --env production pages deploy', {}, 'deny');
+  await expectDecision('wrangler --config=w.toml d1 execute DB --remote --command "DROP TABLE waitlist"', {}, 'deny');
+});
